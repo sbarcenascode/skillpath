@@ -16,6 +16,7 @@ from typing import Self
 class Settings:
     skills_file: Path = Path("skills.json")
     goals_file: Path = Path("goals.json")
+    prerequisites_file: Path = Path("prerequisites.json")
     database_file: Path = Path("skillpath.db")
 
     @classmethod
@@ -25,6 +26,9 @@ class Settings:
         return cls(
             skills_file=Path(env.get("SKILLPATH_SKILLS_FILE", defaults.skills_file)),
             goals_file=Path(env.get("SKILLPATH_GOALS_FILE", defaults.goals_file)),
+            prerequisites_file=Path(
+                env.get("SKILLPATH_PREREQUISITES_FILE", defaults.prerequisites_file)
+            ),
             database_file=Path(
                 env.get("SKILLPATH_DATABASE_FILE", defaults.database_file)
             ),

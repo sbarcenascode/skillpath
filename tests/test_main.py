@@ -5,7 +5,7 @@ from pathlib import Path
 import pytest
 from fastapi.testclient import TestClient
 
-from skillpath.adapters.skills_json import SkillsFileError
+from skillpath.adapters.data_files import DataFileError
 from skillpath.config import Settings
 from skillpath.main import build_app
 
@@ -16,6 +16,7 @@ def test_app_serves_the_real_skills_and_goals(tmp_path: Path) -> None:
     settings = Settings(
         skills_file=REPOSITORY_ROOT / "skills.json",
         goals_file=REPOSITORY_ROOT / "goals.json",
+        prerequisites_file=REPOSITORY_ROOT / "prerequisites.json",
         database_file=tmp_path / "test.db",
     )
     client = TestClient(build_app(settings))
@@ -25,7 +26,7 @@ def test_app_serves_the_real_skills_and_goals(tmp_path: Path) -> None:
 
 
 def test_app_refuses_to_start_without_its_skills_file(tmp_path: Path) -> None:
-    with pytest.raises(SkillsFileError):
+    with pytest.raises(DataFileError):
         build_app(Settings(skills_file=tmp_path / "absent.json"))
 
 

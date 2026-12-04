@@ -28,6 +28,7 @@
 {% block content %}
 <h1>{{ profile.nickname }}</h1>
 <p class="muted">{{ profile.years_experience }} {{ "year" if profile.years_experience == 1 else "years" }} of experience</p>
+<p><a class="button" href="{{ url }}/path">See your learning path</a></p>
 
 <section>
   <h2>Goal: {{ goal.title }}</h2>

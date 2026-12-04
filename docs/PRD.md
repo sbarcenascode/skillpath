@@ -75,7 +75,7 @@ We start with one goal of each type:
 | Web | FastAPI | Validation and API docs come from the types |
 | Pages | HTML rendered by Python (Jinja2) | Keeps almost all the code in Python, the stack being judged |
 | Storage | SQLite, from the standard library | No database server to install |
-| Ordering | `graphlib`, from the standard library | Sorts steps by dependency without a custom algorithm |
+| Ordering | `graphlib`, from the standard library | Catches skills that require each other in our hand-written list |
 | AI | Claude Opus 5.5 through the official `anthropic` package | Can return answers in a fixed structure that we can check |
 | Quality | ruff, mypy, pytest, import-linter | One command, `make check`, runs them all |
 

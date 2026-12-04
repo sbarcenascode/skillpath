@@ -95,7 +95,7 @@ fake that raises.
 
 ### Planned locations (create them when needed, not before)
 
-Paths and progress each get a `domain/` module and an `application/` module.
+Progress gets a `domain/` module and an `application/` module.
 SQLite lives in `adapters/sqlite_*.py`; database files are ignored by git. Pages
 follow `web/profiles.py`: a form posts, the handler calls one use case, then
 redirects back to the page.

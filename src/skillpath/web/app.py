@@ -8,20 +8,27 @@ from fastapi import FastAPI
 
 from skillpath.application.profiles import ProfileRepository
 from skillpath.domain.goals import GoalCatalog
+from skillpath.domain.prerequisites import Prerequisites
 from skillpath.domain.skills import SkillGraph
+from skillpath.web import paths, skills
 from skillpath.web import profiles as profile_pages
-from skillpath.web import skills
 from skillpath.web.errors import register_error_handlers
 
 
 def create_app(
-    *, skill_graph: SkillGraph, goals: GoalCatalog, profiles: ProfileRepository
+    *,
+    skill_graph: SkillGraph,
+    goals: GoalCatalog,
+    prerequisites: Prerequisites,
+    profiles: ProfileRepository,
 ) -> FastAPI:
     app = FastAPI(title="Skillpath", version="0.1.0")
     app.state.skill_graph = skill_graph
     app.state.goals = goals
+    app.state.prerequisites = prerequisites
     app.state.profiles = profiles
     register_error_handlers(app)
     app.include_router(skills.router)
     app.include_router(profile_pages.router)
+    app.include_router(paths.router)
     return app

@@ -11,6 +11,7 @@ from fastapi import Depends, Request
 
 from skillpath.application.profiles import ProfileRepository
 from skillpath.domain.goals import GoalCatalog
+from skillpath.domain.prerequisites import Prerequisites
 from skillpath.domain.skills import SkillGraph
 
 
@@ -24,6 +25,11 @@ def get_goals(request: Request) -> GoalCatalog:
     return goals
 
 
+def get_prerequisites(request: Request) -> Prerequisites:
+    prerequisites: Prerequisites = request.app.state.prerequisites
+    return prerequisites
+
+
 def get_profiles(request: Request) -> ProfileRepository:
     profiles: ProfileRepository = request.app.state.profiles
     return profiles
@@ -31,4 +37,5 @@ def get_profiles(request: Request) -> ProfileRepository:
 
 SkillGraphDep = Annotated[SkillGraph, Depends(get_skill_graph)]
 GoalsDep = Annotated[GoalCatalog, Depends(get_goals)]
+PrerequisitesDep = Annotated[Prerequisites, Depends(get_prerequisites)]
 ProfilesDep = Annotated[ProfileRepository, Depends(get_profiles)]

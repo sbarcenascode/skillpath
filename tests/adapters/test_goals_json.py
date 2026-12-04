@@ -2,7 +2,8 @@ from pathlib import Path
 
 import pytest
 
-from skillpath.adapters.goals_json import GoalsFileError, load_goals
+from skillpath.adapters.data_files import DataFileError
+from skillpath.adapters.goals_json import load_goals
 from skillpath.domain.goals import GoalId, GoalKind
 from skillpath.domain.levels import Level
 from skillpath.domain.skills import SkillGraph, SkillId
@@ -37,10 +38,10 @@ def test_an_unusable_file_is_rejected(
     path = tmp_path / "goals.json"
     path.write_text(content)
 
-    with pytest.raises(GoalsFileError):
+    with pytest.raises(DataFileError):
         load_goals(path, graph)
 
 
 def test_a_missing_file_is_rejected(tmp_path: Path, graph: SkillGraph) -> None:
-    with pytest.raises(GoalsFileError):
+    with pytest.raises(DataFileError):
         load_goals(tmp_path / "absent.json", graph)

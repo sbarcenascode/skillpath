@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% set profile = overview.profile %}
+{% set path = overview.path %}
+{% block title %}Learning path for {{ profile.nickname }} – Skillpath{% endblock %}
+{% block content %}
+<p><a href="/profiles/{{ profile.id }}">← {{ profile.nickname }}'s skills</a></p>
+<h1>Your path to: {{ overview.goal.title }}</h1>
+
+{% if path.steps %}
+<p class="muted">{{ path.steps | length }} {{ "step" if path.steps | length == 1 else "steps" }}, about {{ path.total_hours }} hours in total. Times are rough estimates.</p>
+<section>
+  <ol class="steps">
+    {% for step in path.steps %}
+    <li>
+      <span>
+        <strong>{{ step.gap.skill.name }}</strong>
+        <span class="muted">{% if step.gap.current %}{{ step.gap.current.label }} → {% endif %}{{ step.gap.target.label }}</span>
+        {% if step.after %}<br><span class="muted">Builds on {{ step.after | map(attribute="name") | join(" and ") }}</span>{% endif %}
+      </span>
+      <span class="hours">{{ step.hours }} hours</span>
+    </li>
+    {% endfor %}
+  </ol>
+</section>
+{% else %}
+<p>You have every skill on your list. Pick a new goal or add more skills to keep going.</p>
+{% endif %}
+{% endblock %}

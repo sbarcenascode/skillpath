@@ -4,19 +4,11 @@ import pytest
 from fastapi.testclient import TestClient
 
 from skillpath.application.profiles import ProfileRepository
-from skillpath.domain.goals import GoalCatalog, GoalId
+from skillpath.domain.goals import GoalId
 from skillpath.domain.levels import Level
-from skillpath.domain.skills import SkillGraph, SkillId
-from skillpath.web.app import create_app
+from skillpath.domain.skills import SkillId
 
 NEW_PROFILE = {"nickname": "Sam", "years_experience": "5", "goal_id": "backend"}
-
-
-@pytest.fixture
-def client(
-    graph: SkillGraph, goals: GoalCatalog, profiles: ProfileRepository
-) -> TestClient:
-    return TestClient(create_app(skill_graph=graph, goals=goals, profiles=profiles))
 
 
 @pytest.fixture

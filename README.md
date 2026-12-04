@@ -13,7 +13,7 @@ in SQLite.
 
 ## Status
 
-Working: skill profiles and gap analysis. Next: learning paths, progress and the
+Working: skill profiles, gap analysis and learning paths. Next: progress and the
 AI coach. The full plan is in [docs/PRD.md](docs/PRD.md).
 
 ## Run it locally
@@ -34,10 +34,11 @@ Then open:
 - <http://127.0.0.1:8000/api/skills/33> for one skill with its groups and children
 - <http://127.0.0.1:8000/docs> for interactive API docs
 
-Run these from the repository root, where `skills.json` and `goals.json` live.
+Run these from the repository root, where the data files live: `skills.json`,
+`goals.json` and `prerequisites.json`.
 Profiles are saved in `skillpath.db`, created on first run; delete it to start
-over. To use other files, set `SKILLPATH_SKILLS_FILE`, `SKILLPATH_GOALS_FILE` or
-`SKILLPATH_DATABASE_FILE`.
+over. To use other files, set `SKILLPATH_SKILLS_FILE`, `SKILLPATH_GOALS_FILE`,
+`SKILLPATH_PREREQUISITES_FILE` or `SKILLPATH_DATABASE_FILE`.
 
 ## Check it
 

@@ -9,6 +9,7 @@ import pytest
 from skillpath.application.profiles import ProfileRepository
 from skillpath.domain.goals import Goal, GoalCatalog, GoalId, GoalKind
 from skillpath.domain.levels import Level
+from skillpath.domain.prerequisites import Prerequisites
 from skillpath.domain.profiles import Profile, ProfileId, ProfileNotFoundError
 from skillpath.domain.skills import Skill, SkillGraph, SkillId
 
@@ -53,6 +54,18 @@ def goals() -> GoalCatalog:
         requirements={SkillId(4): Level.INTERMEDIATE},
     )
     return {goal.id: goal for goal in (backend, frontend)}
+
+
+@pytest.fixture
+def prerequisites() -> Prerequisites:
+    """Node.js and TypeScript come after JavaScript; Docker after Node.js."""
+    return Prerequisites(
+        {
+            SkillId(2): [SkillId(1)],
+            SkillId(4): [SkillId(1)],
+            SkillId(5): [SkillId(2)],
+        }
+    )
 
 
 class InMemoryProfiles:

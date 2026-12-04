@@ -96,7 +96,7 @@ Copy the block below once per decision.
 - **Choice:** pages rendered with Jinja2, using plain forms and no JavaScript.
 - **Why:** nearly all the code stays in the language being judged, and there is one app to run. Trade-off: every change reloads the page.
 - **Agent's role:** the agent proposed this in the product plan (`docs/PRD.md`), and I approved the plan.
-- **Commits:**
+- **Commits:** `a8bf202`
 - **Looking back:**
 
 ---
@@ -110,6 +110,20 @@ Copy the block below once per decision.
 - **Choice:** the file (`goals.json`). Developers can add or remove skills from the list they get.
 - **Why:** gaps are the same every time and work without an LLM. Trade-off: only a few goals to choose from.
 - **Agent's role:** the agent proposed this and the three starting goals in the product plan, and I approved the plan.
+- **Commits:** `a8bf202`
+- **Looking back:**
+
+---
+
+### D6. Order the path with a hand-written list of what comes first
+
+- **When:** day 1
+- **Area:** data
+- **Context:** a path needs an order, and D3 ruled out using the skill graph's parent links for it.
+- **Options considered:** let an LLM order the steps; write a short list of which skills come before others.
+- **Choice:** the list (`prerequisites.json`). Steps follow the goal's own order, except when one skill needs another first.
+- **Why:** the order is the same every time, can be tested, and works when the LLM doesn't. Trade-off: skills missing from the list keep the goal's order, and the list reflects judgement, not data.
+- **Agent's role:** the agent proposed the list in the product plan, which I approved, and wrote its first version.
 - **Commits:**
 - **Looking back:**
 

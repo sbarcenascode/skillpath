@@ -2,7 +2,8 @@ from pathlib import Path
 
 import pytest
 
-from skillpath.adapters.skills_json import SkillsFileError, load_skill_graph
+from skillpath.adapters.data_files import DataFileError
+from skillpath.adapters.skills_json import load_skill_graph
 from skillpath.domain.skills import InvalidSkillGraphError, SkillId
 
 REAL_SKILLS_FILE = Path(__file__).parents[2] / "skills.json"
@@ -35,7 +36,7 @@ def test_the_challenge_file_loads_as_given() -> None:
 
 
 def test_missing_file_is_reported_with_its_path(tmp_path: Path) -> None:
-    with pytest.raises(SkillsFileError, match="Cannot read skills file"):
+    with pytest.raises(DataFileError, match="Cannot read"):
         load_skill_graph(tmp_path / "absent.json")
 
 
@@ -51,7 +52,7 @@ def test_missing_file_is_reported_with_its_path(tmp_path: Path) -> None:
     ids=["not-json", "not-a-list", "missing-field", "wrong-type", "unknown-field"],
 )
 def test_malformed_file_is_rejected(tmp_path: Path, content: str) -> None:
-    with pytest.raises(SkillsFileError, match="malformed"):
+    with pytest.raises(DataFileError, match="malformed"):
         load_skill_graph(write(tmp_path, content))
 
 
