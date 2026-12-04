@@ -3,6 +3,7 @@
 from collections.abc import Sequence
 from dataclasses import dataclass
 
+from skillpath.domain.errors import DomainError
 from skillpath.domain.gaps import SkillGap
 from skillpath.domain.levels import Level
 from skillpath.domain.prerequisites import Prerequisites
@@ -10,6 +11,14 @@ from skillpath.domain.skills import Skill
 
 # Rough estimates, not measurements: the hours to climb from the level below.
 HOURS_TO_REACH = {Level.BEGINNER: 5, Level.INTERMEDIATE: 15, Level.ADVANCED: 30}
+
+
+class StepNotFoundError(DomainError):
+    """The skill isn't a step on the current path."""
+
+    def __init__(self, skill: Skill) -> None:
+        super().__init__(f"{skill.name} is no longer on your path")
+        self.skill = skill
 
 
 @dataclass(frozen=True, slots=True)

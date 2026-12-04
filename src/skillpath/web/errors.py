@@ -10,6 +10,7 @@ from fastapi.responses import JSONResponse, Response
 
 from skillpath.domain.errors import DomainError
 from skillpath.domain.goals import GoalNotFoundError
+from skillpath.domain.paths import StepNotFoundError
 from skillpath.domain.profiles import ProfileNotFoundError
 from skillpath.domain.skills import SkillNotFoundError
 from skillpath.web.templating import templates
@@ -18,6 +19,7 @@ _STATUS_BY_ERROR: dict[type[DomainError], int] = {
     SkillNotFoundError: status.HTTP_404_NOT_FOUND,
     GoalNotFoundError: status.HTTP_404_NOT_FOUND,
     ProfileNotFoundError: status.HTTP_404_NOT_FOUND,
+    StepNotFoundError: status.HTTP_404_NOT_FOUND,
 }
 
 

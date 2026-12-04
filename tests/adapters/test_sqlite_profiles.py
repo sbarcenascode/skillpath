@@ -22,6 +22,8 @@ def make_profile(id_: str, nickname: str) -> Profile:
         goal_id=GoalId("backend"),
         skills={SkillId(1): Level.ADVANCED},
         adjustments={SkillId(2): None, SkillId(4): Level.BEGINNER},
+        finished={SkillId(1): Level.ADVANCED},
+        steps_left=frozenset({SkillId(4), SkillId(5)}),
     )
 
 

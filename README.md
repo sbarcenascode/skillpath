@@ -13,8 +13,8 @@ in SQLite.
 
 ## Status
 
-Working: skill profiles, gap analysis and learning paths. Next: progress and the
-AI coach. The full plan is in [docs/PRD.md](docs/PRD.md).
+Working: skill profiles, gap analysis, learning paths and progress. Next: the AI
+coach. The full plan is in [docs/PRD.md](docs/PRD.md).
 
 ## Run it locally
 

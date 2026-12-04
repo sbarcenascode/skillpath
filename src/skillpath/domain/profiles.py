@@ -1,6 +1,6 @@
 """A developer's profile: what they know and what they are working towards."""
 
-from collections.abc import Mapping
+from collections.abc import Iterable, Mapping
 from dataclasses import dataclass, field, replace
 from typing import NewType, Self
 
@@ -34,6 +34,8 @@ class Profile:
 
     `adjustments` holds the developer's own edits to what the goal needs: a
     level means "I also need this", `None` means "I don't need this".
+    `finished` holds the level reached by each finished step, and `steps_left`
+    what was still on the path at that moment.
     """
 
     id: ProfileId
@@ -42,6 +44,8 @@ class Profile:
     goal_id: GoalId
     skills: Mapping[SkillId, Level] = field(default_factory=dict)
     adjustments: Mapping[SkillId, Level | None] = field(default_factory=dict)
+    finished: Mapping[SkillId, Level] = field(default_factory=dict)
+    steps_left: frozenset[SkillId] = frozenset()
 
     def __post_init__(self) -> None:
         if not self.nickname.strip():
@@ -71,3 +75,12 @@ class Profile:
 
     def without_requirement(self, skill_id: SkillId) -> Self:
         return replace(self, adjustments={**self.adjustments, skill_id: None})
+
+    def with_finished_step(
+        self, skill_id: SkillId, reached: Level, steps_left: Iterable[SkillId]
+    ) -> Self:
+        return replace(
+            self.with_skill(skill_id, reached),
+            finished={**self.finished, skill_id: reached},
+            steps_left=frozenset(steps_left),
+        )

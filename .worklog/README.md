@@ -124,6 +124,20 @@ Copy the block below once per decision.
 - **Choice:** the list (`prerequisites.json`). Steps follow the goal's own order, except when one skill needs another first.
 - **Why:** the order is the same every time, can be tested, and works when the LLM doesn't. Trade-off: skills missing from the list keep the goal's order, and the list reflects judgement, not data.
 - **Agent's role:** the agent proposed the list in the product plan, which I approved, and wrote its first version.
+- **Commits:** `b044ea6`
+- **Looking back:**
+
+---
+
+### D7. Work out the path each time instead of saving it
+
+- **When:** day 1
+- **Area:** architecture
+- **Context:** a path has to change when the goal or skills change, without losing finished work.
+- **Options considered:** save the path and update it after every change; work it out from the profile each time it is shown.
+- **Choice:** work it out each time. Finishing a step saves only the level reached and which steps were left.
+- **Why:** a saved path could disagree with the profile, and this one can't. Comparing it with the steps left shows what was added or removed. Trade-off: a little more work per page, which is negligible at this size.
+- **Agent's role:** the agent chose this while building progress tracking, after I asked for that feature.
 - **Commits:**
 - **Looking back:**
 

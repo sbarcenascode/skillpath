@@ -1,28 +1,57 @@
 {% extends "base.html" %}
 {% set profile = overview.profile %}
 {% set path = overview.path %}
+{% set progress = overview.progress %}
 {% block title %}Learning path for {{ profile.nickname }} – Skillpath{% endblock %}
 {% block content %}
 <p><a href="/profiles/{{ profile.id }}">← {{ profile.nickname }}'s skills</a></p>
 <h1>Your path to: {{ overview.goal.title }}</h1>
 
 {% if path.steps %}
-<p class="muted">{{ path.steps | length }} {{ "step" if path.steps | length == 1 else "steps" }}, about {{ path.total_hours }} hours in total. Times are rough estimates.</p>
+<p class="muted">{{ progress.done | length }} done, {{ path.steps | length }} to go. About {{ path.total_hours }} hours left, as a rough estimate.</p>
+<progress value="{{ progress.done | length }}" max="{{ progress.done | length + path.steps | length }}" aria-label="Steps done"></progress>
+{% else %}
+<p>You have every skill on your list. Pick a new goal or add more skills to keep going.</p>
+{% endif %}
+
+{% if progress.added or progress.removed %}
+<section class="notice">
+  <h2>Your path changed since you last finished a step</h2>
+  {% if progress.added %}<p>Added: {{ progress.added | map(attribute="name") | join(", ") }}</p>{% endif %}
+  {% if progress.removed %}<p>Removed: {{ progress.removed | map(attribute="name") | join(", ") }}</p>{% endif %}
+  <p class="muted">Everything you finished is kept.</p>
+</section>
+{% endif %}
+
+{% if path.steps %}
 <section>
+  <h2>To learn</h2>
   <ol class="steps">
     {% for step in path.steps %}
     <li>
       <span>
         <strong>{{ step.gap.skill.name }}</strong>
-        <span class="muted">{% if step.gap.current %}{{ step.gap.current.label }} → {% endif %}{{ step.gap.target.label }}</span>
+        <span class="muted">{% if step.gap.current %}{{ step.gap.current.label }} → {% endif %}{{ step.gap.target.label }} · {{ step.hours }} hours</span>
+        {% if loop.first %}<span class="next">Next</span>{% endif %}
         {% if step.after %}<br><span class="muted">Builds on {{ step.after | map(attribute="name") | join(" and ") }}</span>{% endif %}
       </span>
-      <span class="hours">{{ step.hours }} hours</span>
+      <form method="post" action="/profiles/{{ profile.id }}/path/{{ step.gap.skill.id }}/finish">
+        <button class="{{ "" if loop.first else "quiet" }}" aria-label="Mark {{ step.gap.skill.name }} as done">Mark done</button>
+      </form>
     </li>
     {% endfor %}
   </ol>
 </section>
-{% else %}
-<p>You have every skill on your list. Pick a new goal or add more skills to keep going.</p>
+{% endif %}
+
+{% if progress.done %}
+<section>
+  <h2>Done</h2>
+  <ul>
+    {% for skill, level in progress.done %}
+    <li><span>✓ {{ skill.name }} <span class="muted">{{ level.label }}</span></span></li>
+    {% endfor %}
+  </ul>
+</section>
 {% endif %}
 {% endblock %}

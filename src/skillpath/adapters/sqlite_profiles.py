@@ -36,7 +36,24 @@ CREATE TABLE IF NOT EXISTS gap_adjustments (
     target_level INTEGER,
     PRIMARY KEY (profile_id, skill_id)
 ) STRICT;
+
+CREATE TABLE IF NOT EXISTS finished_steps (
+    profile_id    TEXT NOT NULL REFERENCES profiles (id),
+    skill_id      INTEGER NOT NULL,
+    reached_level INTEGER NOT NULL,
+    PRIMARY KEY (profile_id, skill_id)
+) STRICT;
+
+-- The steps still on the path when the last one was finished.
+CREATE TABLE IF NOT EXISTS steps_left (
+    profile_id TEXT NOT NULL REFERENCES profiles (id),
+    skill_id   INTEGER NOT NULL,
+    PRIMARY KEY (profile_id, skill_id)
+) STRICT;
 """
+
+# Tables holding a profile's details, rewritten each time it is saved.
+_DETAIL_TABLES = ("profile_skills", "gap_adjustments", "finished_steps", "steps_left")
 
 
 class SqliteProfiles:
@@ -63,17 +80,23 @@ class SqliteProfiles:
                     profile.goal_id,
                 ),
             )
-            db.execute("DELETE FROM profile_skills WHERE profile_id = ?", (profile.id,))
+            for table in _DETAIL_TABLES:
+                db.execute(f"DELETE FROM {table} WHERE profile_id = ?", (profile.id,))
             db.executemany(
                 "INSERT INTO profile_skills VALUES (?, ?, ?)",
                 [(profile.id, *entry) for entry in profile.skills.items()],
             )
-            db.execute(
-                "DELETE FROM gap_adjustments WHERE profile_id = ?", (profile.id,)
-            )
             db.executemany(
                 "INSERT INTO gap_adjustments VALUES (?, ?, ?)",
                 [(profile.id, *entry) for entry in profile.adjustments.items()],
+            )
+            db.executemany(
+                "INSERT INTO finished_steps VALUES (?, ?, ?)",
+                [(profile.id, *entry) for entry in profile.finished.items()],
+            )
+            db.executemany(
+                "INSERT INTO steps_left VALUES (?, ?)",
+                [(profile.id, skill_id) for skill_id in profile.steps_left],
             )
 
     def get(self, profile_id: ProfileId) -> Profile:
@@ -97,13 +120,24 @@ class SqliteProfiles:
             raise ProfileNotFoundError(profile_id)
         nickname, years_experience, goal_id = row
 
+        # `rowid` is the order the rows were saved in.
         skills = db.execute(
-            "SELECT skill_id, level FROM profile_skills WHERE profile_id = ?",
+            """SELECT skill_id, level FROM profile_skills
+            WHERE profile_id = ? ORDER BY rowid""",
             (profile_id,),
         )
         adjustments = db.execute(
-            "SELECT skill_id, target_level FROM gap_adjustments WHERE profile_id = ?",
+            """SELECT skill_id, target_level FROM gap_adjustments
+            WHERE profile_id = ? ORDER BY rowid""",
             (profile_id,),
+        )
+        finished = db.execute(
+            """SELECT skill_id, reached_level FROM finished_steps
+            WHERE profile_id = ? ORDER BY rowid""",
+            (profile_id,),
+        )
+        steps_left = db.execute(
+            "SELECT skill_id FROM steps_left WHERE profile_id = ?", (profile_id,)
         )
         return Profile(
             id=profile_id,
@@ -115,6 +149,8 @@ class SqliteProfiles:
                 SkillId(id_): None if target is None else Level(target)
                 for id_, target in adjustments
             },
+            finished={SkillId(id_): Level(level) for id_, level in finished},
+            steps_left=frozenset(SkillId(id_) for (id_,) in steps_left),
         )
 
     @contextmanager
