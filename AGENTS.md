@@ -30,7 +30,7 @@ Every new dependency needs a reason you can state in one sentence.
 src/skillpath/
   domain/        model and rules. Standard library only.
   application/   use cases: plain functions over the domain. No I/O.
-  adapters/      outbound I/O (files, SQLite; later the LLM client)
+  adapters/      outbound I/O (files, SQLite, the Claude API)
   web/           inbound HTTP: pages, API routes, templates, error mapping
   config.py      settings from SKILLPATH_* environment variables
   main.py        composition root: the only module that knows every layer
@@ -77,9 +77,9 @@ and the in-memory stand-in in `tests/conftest.py`:
 
 - Declare what the use case needs as a `typing.Protocol` in the application
   module that uses it, named for the role (`ProfileRepository`,
-  `PathAdvisor`), with only the methods that use case calls.
+  `Coach`), with only the methods that use case calls.
 - Implement it in `adapters/` (for example `adapters/sqlite_profiles.py`,
-  `adapters/llm_advisor.py`). The adapter does not inherit from the Protocol;
+  `adapters/claude_coach.py`). The adapter does not inherit from the Protocol;
   matching its methods is enough, and mypy checks the match in `main.py`.
 - In tests, pass a small fake class or function. Do not patch modules.
 - Do not add a Protocol for something with one implementation and no I/O.
@@ -92,6 +92,10 @@ next to its Protocol. The use case catches that one error, returns the
 standard path, and says in the result which source produced it, so the
 interface can show it. Set an explicit timeout. Test the failure path with a
 fake that raises.
+
+The coach does this: `application/coaching.py`, `adapters/claude_coach.py`. Its
+tests run the real `anthropic` package against a fake server; add a case there
+for any new way to fail.
 
 ### Storage and pages
 

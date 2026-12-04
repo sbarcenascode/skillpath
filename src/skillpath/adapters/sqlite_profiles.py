@@ -11,7 +11,12 @@ from pathlib import Path
 
 from skillpath.domain.goals import GoalId
 from skillpath.domain.levels import Level
-from skillpath.domain.profiles import Profile, ProfileId, ProfileNotFoundError
+from skillpath.domain.profiles import (
+    Profile,
+    ProfileId,
+    ProfileNotFoundError,
+    StepAdvice,
+)
 from skillpath.domain.skills import SkillId
 
 _SCHEMA = """
@@ -50,10 +55,24 @@ CREATE TABLE IF NOT EXISTS steps_left (
     skill_id   INTEGER NOT NULL,
     PRIMARY KEY (profile_id, skill_id)
 ) STRICT;
+
+CREATE TABLE IF NOT EXISTS step_advice (
+    profile_id TEXT NOT NULL REFERENCES profiles (id),
+    skill_id   INTEGER NOT NULL,
+    hours      INTEGER NOT NULL,
+    reason     TEXT NOT NULL,
+    PRIMARY KEY (profile_id, skill_id)
+) STRICT;
 """
 
 # Tables holding a profile's details, rewritten each time it is saved.
-_DETAIL_TABLES = ("profile_skills", "gap_adjustments", "finished_steps", "steps_left")
+_DETAIL_TABLES = (
+    "profile_skills",
+    "gap_adjustments",
+    "finished_steps",
+    "steps_left",
+    "step_advice",
+)
 
 
 class SqliteProfiles:
@@ -98,6 +117,13 @@ class SqliteProfiles:
                 "INSERT INTO steps_left VALUES (?, ?)",
                 [(profile.id, skill_id) for skill_id in profile.steps_left],
             )
+            db.executemany(
+                "INSERT INTO step_advice VALUES (?, ?, ?, ?)",
+                [
+                    (profile.id, item.skill_id, item.hours, item.reason)
+                    for item in profile.advice
+                ],
+            )
 
     def get(self, profile_id: ProfileId) -> Profile:
         with self._transaction() as db:
@@ -139,6 +165,11 @@ class SqliteProfiles:
         steps_left = db.execute(
             "SELECT skill_id FROM steps_left WHERE profile_id = ?", (profile_id,)
         )
+        advice = db.execute(
+            """SELECT skill_id, hours, reason FROM step_advice
+            WHERE profile_id = ? ORDER BY rowid""",
+            (profile_id,),
+        )
         return Profile(
             id=profile_id,
             nickname=nickname,
@@ -151,6 +182,9 @@ class SqliteProfiles:
             },
             finished={SkillId(id_): Level(level) for id_, level in finished},
             steps_left=frozenset(SkillId(id_) for (id_,) in steps_left),
+            advice=tuple(
+                StepAdvice(SkillId(id_), hours, reason) for id_, hours, reason in advice
+            ),
         )
 
     @contextmanager

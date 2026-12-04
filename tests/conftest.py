@@ -6,11 +6,17 @@ is needed in the test file.
 
 import pytest
 
+from skillpath.application.coaching import Briefing, CoachUnavailableError
 from skillpath.application.profiles import ProfileRepository
 from skillpath.domain.goals import Goal, GoalCatalog, GoalId, GoalKind
 from skillpath.domain.levels import Level
 from skillpath.domain.prerequisites import Prerequisites
-from skillpath.domain.profiles import Profile, ProfileId, ProfileNotFoundError
+from skillpath.domain.profiles import (
+    Profile,
+    ProfileId,
+    ProfileNotFoundError,
+    StepAdvice,
+)
 from skillpath.domain.skills import Skill, SkillGraph, SkillId
 
 
@@ -90,3 +96,21 @@ class InMemoryProfiles:
 @pytest.fixture
 def profiles() -> ProfileRepository:
     return InMemoryProfiles()
+
+
+class StubCoach:
+    """A `Coach` that gives the advice it was set up with, or is unavailable."""
+
+    def __init__(self) -> None:
+        self.advice: tuple[StepAdvice, ...] | None = None
+
+    def advise(self, briefing: Briefing) -> tuple[StepAdvice, ...]:
+        if self.advice is None:
+            raise CoachUnavailableError("no advice set up")
+        return self.advice
+
+
+@pytest.fixture
+def coach() -> StubCoach:
+    """Unavailable until a test gives it some advice."""
+    return StubCoach()

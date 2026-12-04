@@ -9,6 +9,7 @@ from typing import Annotated
 
 from fastapi import Depends, Request
 
+from skillpath.application.coaching import Coach
 from skillpath.application.profiles import ProfileRepository
 from skillpath.domain.goals import GoalCatalog
 from skillpath.domain.prerequisites import Prerequisites
@@ -35,7 +36,13 @@ def get_profiles(request: Request) -> ProfileRepository:
     return profiles
 
 
+def get_coach(request: Request) -> Coach:
+    coach: Coach = request.app.state.coach
+    return coach
+
+
 SkillGraphDep = Annotated[SkillGraph, Depends(get_skill_graph)]
 GoalsDep = Annotated[GoalCatalog, Depends(get_goals)]
 PrerequisitesDep = Annotated[Prerequisites, Depends(get_prerequisites)]
 ProfilesDep = Annotated[ProfileRepository, Depends(get_profiles)]
+CoachDep = Annotated[Coach, Depends(get_coach)]

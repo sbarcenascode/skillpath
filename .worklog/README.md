@@ -38,7 +38,7 @@ The first command should list the commits for that decision. The second should s
 | Stack you built in | Python 3.13 (FastAPI) |
 | Interface (API, CLI, UI, other) | Web pages, plus a small JSON API for the skill graph |
 | Coding agent(s) and model(s) | Claude Code: Claude Opus 5.5 in the main session, with a Claude Fable sub-agent |
-| LLM used in the agent feature | Not chosen yet |
+| LLM used in the agent feature | Claude Opus 5.5, through the official `anthropic` package |
 | Extensions built, if any | None yet |
 
 ## Decisions
@@ -138,6 +138,20 @@ Copy the block below once per decision.
 - **Choice:** work it out each time. Finishing a step saves only the level reached and which steps were left.
 - **Why:** a saved path could disagree with the profile, and this one can't. Comparing it with the steps left shows what was added or removed. Trade-off: a little more work per page, which is negligible at this size.
 - **Agent's role:** the agent chose this while building progress tracking, after I asked for that feature.
+- **Commits:** `dd7bf61`
+- **Looking back:**
+
+---
+
+### D8. The AI coach adapts the standard path instead of writing its own
+
+- **When:** day 1
+- **Area:** agent feature
+- **Context:** the LLM has to change the experience, and the service has to keep working when a call fails.
+- **Options considered:** the LLM writes the whole path; the LLM only says how many hours each existing step deserves, and why.
+- **Choice:** the second. Code checks the answer against the standard path, and any failure leaves that path in place.
+- **Why:** the two paths can be compared step by step, and a bad answer can't invent skills or add hours. Trade-off: the coach can't suggest a skill that isn't already on the path.
+- **Agent's role:** the agent proposed this in the product plan, which I approved, and built it.
 - **Commits:**
 - **Looking back:**
 

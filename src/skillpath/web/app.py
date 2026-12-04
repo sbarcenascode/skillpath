@@ -6,6 +6,7 @@ from: `skillpath.main` passes the real ones, tests pass small stand-ins.
 
 from fastapi import FastAPI
 
+from skillpath.application.coaching import Coach
 from skillpath.application.profiles import ProfileRepository
 from skillpath.domain.goals import GoalCatalog
 from skillpath.domain.prerequisites import Prerequisites
@@ -21,12 +22,14 @@ def create_app(
     goals: GoalCatalog,
     prerequisites: Prerequisites,
     profiles: ProfileRepository,
+    coach: Coach,
 ) -> FastAPI:
     app = FastAPI(title="Skillpath", version="0.1.0")
     app.state.skill_graph = skill_graph
     app.state.goals = goals
     app.state.prerequisites = prerequisites
     app.state.profiles = profiles
+    app.state.coach = coach
     register_error_handlers(app)
     app.include_router(skills.router)
     app.include_router(profile_pages.router)

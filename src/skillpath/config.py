@@ -1,8 +1,7 @@
 """Runtime settings, read from environment variables once at startup.
 
-Only `main` reads settings; every other module receives plain values. Secrets
-(an LLM API key, later) come from the environment and are never written to a
-file in this repository.
+Only `main` reads settings; every other module receives plain values. The Claude
+API key isn't one of them: the `anthropic` package reads it from the environment.
 """
 
 import os

@@ -1,4 +1,8 @@
 from fastapi.testclient import TestClient
+from tests.conftest import StubCoach
+
+from skillpath.domain.profiles import StepAdvice
+from skillpath.domain.skills import SkillId
 
 NEW_PROFILE = {"nickname": "Sam", "years_experience": "5", "goal_id": "backend"}
 
@@ -40,3 +44,36 @@ def test_changing_goal_says_what_happened_to_the_path(client: TestClient) -> Non
     assert "Added: TypeScript" in page
     assert "Removed: Docker" in page
     assert "✓ Node.js" in page
+
+
+def test_the_coach_shows_both_estimates_and_lets_the_developer_skip(
+    client: TestClient, coach: StubCoach
+) -> None:
+    coach.advice = (
+        StepAdvice(SkillId(2), 0, "You already write JavaScript on servers."),
+        StepAdvice(SkillId(5), 12, "Containers are new to you."),
+    )
+    profile_url = client.post("/profiles", data=NEW_PROFILE).url.path
+
+    page = client.post(f"{profile_url}/path/coach").text
+    assert "70 hours" in page
+    assert "12 hours" in page
+    assert "You already write JavaScript on servers." in page
+
+    page = client.post(f"{profile_url}/path/2/skip").text
+    assert "<strong>Node.js" not in page
+    assert "Not on your path: Node.js" in page
+    assert "Containers are new to you." in page
+
+
+def test_without_the_coach_the_standard_path_is_shown_with_a_message(
+    client: TestClient,
+) -> None:
+    profile_url = client.post("/profiles", data=NEW_PROFILE).url.path
+
+    response = client.post(f"{profile_url}/path/coach")
+
+    assert response.status_code == 200
+    assert "The AI coach isn't available right now" in response.text
+    assert "About 70 hours" in response.text
+    assert "<strong>Docker" in response.text

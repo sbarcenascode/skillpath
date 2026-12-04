@@ -2,13 +2,14 @@
 {% set profile = overview.profile %}
 {% set path = overview.path %}
 {% set progress = overview.progress %}
+{% set adapted = overview.adapted %}
 {% block title %}Learning path for {{ profile.nickname }} – Skillpath{% endblock %}
 {% block content %}
 <p><a href="/profiles/{{ profile.id }}">← {{ profile.nickname }}'s skills</a></p>
 <h1>Your path to: {{ overview.goal.title }}</h1>
 
 {% if path.steps %}
-<p class="muted">{{ progress.done | length }} done, {{ path.steps | length }} to go. About {{ path.total_hours }} hours left, as a rough estimate.</p>
+<p class="muted">{{ progress.done | length }} done, {{ path.steps | length }} to go. About {{ (adapted or path).total_hours }} hours left, as a rough estimate.</p>
 <progress value="{{ progress.done | length }}" max="{{ progress.done | length + path.steps | length }}" aria-label="Steps done"></progress>
 {% else %}
 <p>You have every skill on your list. Pick a new goal or add more skills to keep going.</p>
@@ -24,24 +25,62 @@
 {% endif %}
 
 {% if path.steps %}
+{% if adapted %}
+<section>
+  <h2>Adapted by the AI coach</h2>
+  <dl class="compare">
+    <div><dt>Standard path</dt><dd>{{ path.total_hours }} hours</dd></div>
+    <div><dt>Your path</dt><dd>{{ adapted.total_hours }} hours</dd></div>
+  </dl>
+  <p class="muted">These are suggestions. Steps stay on your path until you skip them or mark them done.</p>
+</section>
+{% else %}
+<section class="{{ "notice" if coach_failed }}">
+  {% if coach_failed %}
+  <h2>The AI coach isn't available right now</h2>
+  <p>Your standard path is below and works as usual.</p>
+  {% else %}
+  <h2>Already know some of this?</h2>
+  <p>The AI coach looks at your skills and suggests which steps to shorten or skip.</p>
+  {% endif %}
+  <form method="post" action="/profiles/{{ profile.id }}/path/coach">
+    <button>{{ "Try again" if coach_failed else "Adapt my path" }}</button>
+  </form>
+  <p class="muted">This can take a minute. Claude gets your skills, experience and goal, but not your nickname.</p>
+</section>
+{% endif %}
+
 <section>
   <h2>To learn</h2>
   <ol class="steps">
     {% for step in path.steps %}
+    {% set advised = adapted.steps[loop.index0] if adapted else none %}
     <li>
       <span>
         <strong>{{ step.gap.skill.name }}</strong>
-        <span class="muted">{% if step.gap.current %}{{ step.gap.current.label }} → {% endif %}{{ step.gap.target.label }} · {{ step.hours }} hours</span>
+        <span class="muted">{% if step.gap.current %}{{ step.gap.current.label }} → {% endif %}{{ step.gap.target.label }} · {% if advised and advised.hours < step.hours %}<s>{{ step.hours }}</s> {{ advised.hours }}{% else %}{{ step.hours }}{% endif %} hours</span>
         {% if loop.first %}<span class="next">Next</span>{% endif %}
         {% if step.after %}<br><span class="muted">Builds on {{ step.after | map(attribute="name") | join(" and ") }}</span>{% endif %}
+        {% if advised %}<br><span class="advice"><b>{{ advised.verdict.value }}:</b> {{ advised.reason }}</span>{% endif %}
       </span>
-      <form method="post" action="/profiles/{{ profile.id }}/path/{{ step.gap.skill.id }}/finish">
-        <button class="{{ "" if loop.first else "quiet" }}" aria-label="Mark {{ step.gap.skill.name }} as done">Mark done</button>
-      </form>
+      <div class="actions">
+        <form method="post" action="/profiles/{{ profile.id }}/path/{{ step.gap.skill.id }}/finish">
+          <button class="{{ "" if loop.first else "quiet" }}" aria-label="Mark {{ step.gap.skill.name }} as done">Mark done</button>
+        </form>
+        {% if advised and advised.hours == 0 %}
+        <form method="post" action="/profiles/{{ profile.id }}/path/{{ step.gap.skill.id }}/skip">
+          <button class="quiet" aria-label="Skip {{ step.gap.skill.name }}">Skip</button>
+        </form>
+        {% endif %}
+      </div>
     </li>
     {% endfor %}
   </ol>
 </section>
+{% endif %}
+
+{% if overview.left_out %}
+<p class="muted">Not on your path: {{ overview.left_out | map(attribute="skill.name") | join(", ") }}. You can put them back from <a href="/profiles/{{ profile.id }}">your skills</a>.</p>
 {% endif %}
 
 {% if progress.done %}

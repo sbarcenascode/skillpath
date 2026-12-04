@@ -3,7 +3,8 @@
 from dataclasses import dataclass
 
 from skillpath.application.profiles import ProfileRepository
-from skillpath.domain.gaps import analyse_gaps
+from skillpath.domain.coaching import AdaptedPath, InvalidAdviceError, adapt_path
+from skillpath.domain.gaps import SkillGap, analyse_gaps
 from skillpath.domain.goals import Goal, GoalCatalog, find_goal
 from skillpath.domain.paths import LearningPath, StepNotFoundError, build_path
 from skillpath.domain.prerequisites import Prerequisites
@@ -19,6 +20,9 @@ class PathOverview:
     profile: Profile
     goal: Goal
     path: LearningPath
+    adapted: AdaptedPath | None
+    """The path with the AI coach's advice, if there is any for it."""
+    left_out: tuple[SkillGap, ...]
     progress: Progress
 
 
@@ -31,8 +35,20 @@ def describe_path(
 ) -> PathOverview:
     profile = profiles.get(profile_id)
     goal = find_goal(goals, profile.goal_id)
-    path = build_path(analyse_gaps(profile, goal, graph).missing, prerequisites)
-    return PathOverview(profile, goal, path, track_progress(profile, path, graph))
+    gaps = analyse_gaps(profile, goal, graph)
+    path = build_path(gaps.missing, prerequisites)
+    try:
+        adapted = adapt_path(path, profile.advice)
+    except InvalidAdviceError:  # none given yet, or the goal's file has changed since
+        adapted = None
+    return PathOverview(
+        profile=profile,
+        goal=goal,
+        path=path,
+        adapted=adapted,
+        left_out=gaps.removed,
+        progress=track_progress(profile, path, graph),
+    )
 
 
 def finish_step(

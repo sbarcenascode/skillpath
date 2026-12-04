@@ -29,6 +29,15 @@ class SkillAlreadyKnownError(DomainError):
 
 
 @dataclass(frozen=True, slots=True)
+class StepAdvice:
+    """The AI coach's view of one step: the hours it deserves, and why."""
+
+    skill_id: SkillId
+    hours: int
+    reason: str
+
+
+@dataclass(frozen=True, slots=True)
 class Profile:
     """Immutable: each `with_...` method returns a changed copy.
 
@@ -36,6 +45,7 @@ class Profile:
     level means "I also need this", `None` means "I don't need this".
     `finished` holds the level reached by each finished step, and `steps_left`
     what was still on the path at that moment.
+    `advice` is dropped when the skills or needs it was based on change.
     """
 
     id: ProfileId
@@ -46,6 +56,7 @@ class Profile:
     adjustments: Mapping[SkillId, Level | None] = field(default_factory=dict)
     finished: Mapping[SkillId, Level] = field(default_factory=dict)
     steps_left: frozenset[SkillId] = frozenset()
+    advice: tuple[StepAdvice, ...] = ()
 
     def __post_init__(self) -> None:
         if not self.nickname.strip():
@@ -54,33 +65,48 @@ class Profile:
             raise InvalidProfileError("Years of experience cannot be negative")
 
     def with_skill(self, skill_id: SkillId, level: Level) -> Self:
-        return replace(self, skills={**self.skills, skill_id: level})
+        return replace(self, skills={**self.skills, skill_id: level}, advice=())
 
     def without_skill(self, skill_id: SkillId) -> Self:
         kept = {id_: level for id_, level in self.skills.items() if id_ != skill_id}
-        return replace(self, skills=kept)
+        return replace(self, skills=kept, advice=())
 
     def with_goal(self, goal_id: GoalId) -> Self:
         """Switch goal. Adjustments belong to the old goal, so they are dropped."""
         if goal_id == self.goal_id:
             return self
-        return replace(self, goal_id=goal_id, adjustments={})
+        return replace(self, goal_id=goal_id, adjustments={}, advice=())
 
     def with_requirement(self, skill_id: SkillId, target: Level) -> Self:
         if self.skills.get(skill_id, 0) >= target:
             raise SkillAlreadyKnownError(
                 f"You already have this skill at {target.label.lower()} level or above"
             )
-        return replace(self, adjustments={**self.adjustments, skill_id: target})
+        return replace(
+            self, adjustments={**self.adjustments, skill_id: target}, advice=()
+        )
 
     def without_requirement(self, skill_id: SkillId) -> Self:
-        return replace(self, adjustments={**self.adjustments, skill_id: None})
+        return replace(
+            self,
+            adjustments={**self.adjustments, skill_id: None},
+            advice=self._advice_without(skill_id),
+        )
 
     def with_finished_step(
         self, skill_id: SkillId, reached: Level, steps_left: Iterable[SkillId]
     ) -> Self:
         return replace(
-            self.with_skill(skill_id, reached),
+            self,
+            skills={**self.skills, skill_id: reached},
             finished={**self.finished, skill_id: reached},
             steps_left=frozenset(steps_left),
+            advice=self._advice_without(skill_id),
         )
+
+    def with_advice(self, advice: tuple[StepAdvice, ...]) -> Self:
+        return replace(self, advice=advice)
+
+    def _advice_without(self, skill_id: SkillId) -> tuple[StepAdvice, ...]:
+        """Leaving one step behind doesn't change the advice for the others."""
+        return tuple(item for item in self.advice if item.skill_id != skill_id)

@@ -1,6 +1,7 @@
 import pytest
 from fastapi.testclient import TestClient
 
+from skillpath.application.coaching import Coach
 from skillpath.application.profiles import ProfileRepository
 from skillpath.domain.goals import GoalCatalog
 from skillpath.domain.prerequisites import Prerequisites
@@ -14,6 +15,7 @@ def client(
     goals: GoalCatalog,
     prerequisites: Prerequisites,
     profiles: ProfileRepository,
+    coach: Coach,
 ) -> TestClient:
     """The real app, with small in-memory collaborators."""
     return TestClient(
@@ -22,5 +24,6 @@ def client(
             goals=goals,
             prerequisites=prerequisites,
             profiles=profiles,
+            coach=coach,
         )
     )

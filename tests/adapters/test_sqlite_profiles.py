@@ -5,7 +5,12 @@ import pytest
 from skillpath.adapters.sqlite_profiles import SqliteProfiles
 from skillpath.domain.goals import GoalId
 from skillpath.domain.levels import Level
-from skillpath.domain.profiles import Profile, ProfileId, ProfileNotFoundError
+from skillpath.domain.profiles import (
+    Profile,
+    ProfileId,
+    ProfileNotFoundError,
+    StepAdvice,
+)
 from skillpath.domain.skills import SkillId
 
 
@@ -24,6 +29,7 @@ def make_profile(id_: str, nickname: str) -> Profile:
         adjustments={SkillId(2): None, SkillId(4): Level.BEGINNER},
         finished={SkillId(1): Level.ADVANCED},
         steps_left=frozenset({SkillId(4), SkillId(5)}),
+        advice=(StepAdvice(SkillId(4), 3, "You know JavaScript."),),
     )
 
 

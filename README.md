@@ -9,12 +9,12 @@ hackathon; the original brief is kept unedited in
 
 **Python 3.13** with **FastAPI**, served by uvicorn. Tooling: uv, ruff, mypy,
 import-linter and pytest. Pages are rendered with Jinja2, and profiles are kept
-in SQLite.
+in SQLite. The AI coach uses Claude through the `anthropic` package.
 
 ## Status
 
-Working: skill profiles, gap analysis, learning paths and progress. Next: the AI
-coach. The full plan is in [docs/PRD.md](docs/PRD.md).
+Working: skill profiles, gap analysis, learning paths, progress and the AI coach.
+The full plan is in [docs/PRD.md](docs/PRD.md).
 
 ## Run it locally
 
@@ -40,6 +40,21 @@ Profiles are saved in `skillpath.db`, created on first run; delete it to start
 over. To use other files, set `SKILLPATH_SKILLS_FILE`, `SKILLPATH_GOALS_FILE`,
 `SKILLPATH_PREREQUISITES_FILE` or `SKILLPATH_DATABASE_FILE`.
 
+## Turn on the AI coach
+
+Everything else works without it. The coach needs a Claude API key from the
+[Claude Console](https://platform.claude.com), and each use is billed to that
+account. This reads the key without showing it or saving it anywhere, then
+starts the service in the same terminal:
+
+```sh
+read -rs ANTHROPIC_API_KEY && export ANTHROPIC_API_KEY
+make run
+```
+
+To see what happens when the AI can't be reached, start the service with
+`ANTHROPIC_BASE_URL=http://127.0.0.1:9 make run`.
+
 ## Check it
 
 ```sh
@@ -55,7 +70,7 @@ the tests, and stops at the first failure. `make fmt` applies formatting.
 src/skillpath/
   domain/        the model and its rules; standard library only
   application/   use cases, written as plain functions over the domain
-  adapters/      outbound I/O: data files and SQLite now; the LLM later
+  adapters/      outbound I/O: data files, SQLite and the Claude API
   web/           inbound HTTP: pages, API routes, error mapping
   config.py      settings read from environment variables
   main.py        wires the layers together
@@ -69,6 +84,5 @@ the conventions for adding a feature, and
 
 ## Secrets
 
-None are needed yet. When the LLM feature arrives, its API key is read from an
-environment variable. `.env` files are ignored by git and must never be
-committed.
+The only one is the Claude API key, read from the environment and never stored or
+logged. `.env` files are ignored by git and must never be committed.
