@@ -1,0 +1,90 @@
+# Work log
+
+Record the decisions that shaped your solution, and why you made them. Pick real choices you had to weigh, not every small step. Judges and reviewers read this alongside your code, demo and agent files.
+
+Keep it short: a few lines per field is enough. Don't put your name or other personal details in this file.
+
+## Linking decisions to your git history
+
+Every decision must be traceable in your commits. Follow these three rules:
+
+1. **Give each decision an ID**: `D1`, `D2`, `D3`, and so on, in the order you make them.
+2. **Log it when you make it.** Add the entry to this file in the same commit as the first code that carries the decision out, or in an earlier commit. Don't write the log at the end.
+3. **Tag every commit that carries the decision out** with a trailer on the last line of the commit message:
+
+   ```
+   Add retry wrapper for outbound HTTP calls
+
+   Decision: D4
+   ```
+
+   A commit that carries out more than one decision gets one trailer line per decision.
+
+Don't squash, rebase or force-push your history, because that removes the link between this log and your code.
+
+Check your links before you submit:
+
+```
+git log --grep="Decision: D4" --oneline
+git log --oneline -- .worklog/README.md
+```
+
+The first command should list the commits for that decision. The second should show this file growing over the five days, not appearing in one commit at the end.
+
+## About your build
+
+| | |
+|---|---|
+| Stack you built in | Python 3.13 (FastAPI) |
+| Interface (API, CLI, UI, other) | HTTP API, with a small web page planned |
+| Coding agent(s) and model(s) | Claude Code: Claude Opus 5.5 in the main session, with a Claude Fable sub-agent |
+| LLM used in the agent feature | Not chosen yet |
+| Extensions built, if any | None yet |
+
+## Decisions
+
+Copy the block below once per decision.
+
+### D1. Build in Python
+
+- **When:** day 1
+- **Area:** stack
+- **Context:** my home stack is JavaScript/TypeScript, and the stacks assigned to me were Python and PHP. I had to pick one for the whole build.
+- **Options considered:** Python; PHP.
+- **Choice:** Python.
+- **Why:** Python has the more mature LLM libraries, which matters for the agent feature, and it has widely shared style conventions (PEP 8, type hints, one common formatter), which gives "idiomatic" a clear target. Trade-off: it is a stack I am learning as I go.
+- **Agent's role:** The agent recommended Python for its LLM libraries and shared style conventions, and I agreed.
+- **Commits:**
+- **Looking back:**
+
+---
+
+### D2. Layered package, with the dependency rule checked by a tool
+
+- **When:** day 1
+- **Area:** architecture
+- **Context:** several agent sessions will extend this code over five days, so its structure has to survive without anyone guarding it. The LLM feature also has to fail safely, which is easier if the core logic never depends on the LLM.
+- **Options considered:** (a) a flat FastAPI app with logic in the route handlers; (b) full ports-and-adapters, with an interface and a class for every layer crossing; (c) four layers (domain, application, adapters, web) with plain functions and frozen dataclasses, an interface only where a use case calls out to I/O, and import-linter failing the checks when an import points the wrong way.
+- **Choice:** (c).
+- **Why:** (a) is the fastest start, but nothing would stop LLM or database calls spreading into handlers, and the core could not be tested without HTTP. (b) reads as Java written in Python and adds files with no behaviour. (c) keeps the core free of frameworks and testable with plain objects, and the rule is enforced by `make check` instead of by review. Trade-offs: more files than a flat app, one extra dev dependency, and separate response schemas at the HTTP edge that repeat some domain fields.
+- **Agent's role:** I asked for clean architecture, SOLID and idiomatic Python, and for a Fable sub-agent to build the foundations. The sub-agent proposed this shape, built one reference slice (the skill graph over HTTP) for later sessions to copy, and wrote the conventions into `AGENTS.md`.
+- **Commits:**
+- **Looking back:**
+
+---
+
+### D3. Treat the skill graph's parent link as a grouping, not a prerequisite
+
+- **When:** day 1
+- **Area:** data
+- **Context:** `skills.json` has 100 skills with an id, a name and a `parent_id` (40 roots, at most three levels). A learning path needs an order, and the parent link is the only relation in the data.
+- **Options considered:** read `parent_id` as "learn the parent first"; read it as a category and get ordering from somewhere else later.
+- **Choice:** a category. The domain model exposes groups and children, and nothing in it implies order.
+- **Why:** the links are not reliable prerequisites (RabbitMQ sits under DevOps), and the data has no levels. Building order on them would produce paths that look confident and are wrong. Trade-off: the ordering of a path is still an open problem for the learning-path work.
+- **Agent's role:** the agent inspected the file and reported what the parent link does and does not mean; the foundations were built on that reading.
+- **Commits:**
+- **Looking back:**
+
+## Anything else
+
+Optional: known limitations, shortcuts you took because of the five-day window, or what you'd build next.

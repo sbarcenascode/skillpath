@@ -1,0 +1,105 @@
+[project]
+name = "skillpath"
+version = "0.1.0"
+description = "Turns a developer's skills and a goal into a learning path they work through step by step."
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "fastapi>=0.165.1",
+    "uvicorn>=0.55.0",
+]
+
+[build-system]
+requires = ["uv_build>=0.12.8,<0.13.0"]
+build-backend = "uv_build"
+
+# --- Ruff: formatter and linter -------------------------------------------
+[tool.ruff]
+target-version = "py313"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = [
+    "E", "W",  # pycodestyle
+    "F",       # pyflakes: unused names, undefined names
+    "I",       # import sorting
+    "N",       # PEP 8 naming
+    "UP",      # prefer current syntax (X | None, type aliases, ...)
+    "B",       # bugbear: likely bugs
+    "C4",      # comprehensions
+    "SIM",     # simplifications
+    "PTH",     # pathlib over os.path
+    "PT",      # pytest style
+    "TID",     # tidy imports
+    "RET",     # return consistency
+    "RUF",     # ruff's own rules
+]
+
+[tool.ruff.lint.flake8-tidy-imports]
+# One import style everywhere: `from skillpath.domain.skills import Skill`.
+ban-relative-imports = "all"
+
+# --- mypy: static types ----------------------------------------------------
+[tool.mypy]
+strict = true
+files = ["src", "tests"]
+plugins = ["pydantic.mypy"]
+
+# --- pytest ----------------------------------------------------------------
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = ["--import-mode=importlib", "--strict-markers", "--strict-config", "-ra"]
+xfail_strict = true
+
+# --- import-linter: the dependency rule, checked by a tool -----------------
+[tool.importlinter]
+root_package = "skillpath"
+include_external_packages = true
+
+[[tool.importlinter.contracts]]
+name = "Dependencies point inward: main > web | adapters > application > domain"
+type = "layers"
+containers = ["skillpath"]
+# Top to bottom; a module may import only from rows below its own.
+# `|` separates siblings that must not import each other.
+# `exhaustive` fails the check if a new top-level module is not placed here.
+layers = [
+    "main : config",
+    "web | adapters",
+    "application",
+    "domain",
+]
+exhaustive = true
+
+[[tool.importlinter.contracts]]
+name = "The core (domain, application) uses no framework, database or LLM library"
+type = "forbidden"
+source_modules = ["skillpath.domain", "skillpath.application"]
+forbidden_modules = [
+    "fastapi",
+    "starlette",
+    "pydantic",
+    "uvicorn",
+    "sqlite3",
+    "httpx",
+    "httpx2",
+    "anthropic",
+    "openai",
+]
+
+[dependency-groups]
+dev = [
+    "httpx2>=2.18.0",
+    "import-linter>=2.17",
+    "mypy>=2.4.1",
+    "pytest>=9.2.0",
+    "ruff>=0.17.6",
+]
+
+# --- uv -------------------------------------------------------------------
+[tool.uv]
+# FastAPI 0.165 depends on opentelemetry-api (>=1.44) and calls its logging API
+# positionally; 1.46 made those arguments keyword-only, so every request fails
+# with a TypeError. Hold the transitive dependency back until FastAPI catches
+# up, then delete this block and run `uv lock --upgrade-package opentelemetry-api`.
+constraint-dependencies = ["opentelemetry-api<1.46"]
