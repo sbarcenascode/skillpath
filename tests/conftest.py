@@ -6,6 +6,10 @@ is needed in the test file.
 
 import pytest
 
+from skillpath.application.profiles import ProfileRepository
+from skillpath.domain.goals import Goal, GoalCatalog, GoalId, GoalKind
+from skillpath.domain.levels import Level
+from skillpath.domain.profiles import Profile, ProfileId, ProfileNotFoundError
 from skillpath.domain.skills import Skill, SkillGraph, SkillId
 
 
@@ -28,3 +32,48 @@ def graph() -> SkillGraph:
             Skill(SkillId(5), "Docker"),
         ]
     )
+
+
+@pytest.fixture
+def goals() -> GoalCatalog:
+    """Two goals: "backend" needs Node.js and Docker, "frontend" needs TypeScript."""
+    backend = Goal(
+        id=GoalId("backend"),
+        kind=GoalKind.ROLE,
+        title="Backend developer",
+        requirements={
+            SkillId(2): Level.ADVANCED,
+            SkillId(5): Level.INTERMEDIATE,
+        },
+    )
+    frontend = Goal(
+        id=GoalId("frontend"),
+        kind=GoalKind.NEW_STACK,
+        title="Typed frontend",
+        requirements={SkillId(4): Level.INTERMEDIATE},
+    )
+    return {goal.id: goal for goal in (backend, frontend)}
+
+
+class InMemoryProfiles:
+    """A `ProfileRepository` backed by a dict."""
+
+    def __init__(self) -> None:
+        self._profiles: dict[ProfileId, Profile] = {}
+
+    def save(self, profile: Profile) -> None:
+        self._profiles[profile.id] = profile
+
+    def get(self, profile_id: ProfileId) -> Profile:
+        try:
+            return self._profiles[profile_id]
+        except KeyError:
+            raise ProfileNotFoundError(profile_id) from None
+
+    def list_all(self) -> tuple[Profile, ...]:
+        return tuple(sorted(self._profiles.values(), key=lambda p: p.nickname))
+
+
+@pytest.fixture
+def profiles() -> ProfileRepository:
+    return InMemoryProfiles()

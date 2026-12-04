@@ -8,11 +8,18 @@ Nothing runs at import time; uvicorn calls `build_app` (see the Makefile):
 
 from fastapi import FastAPI
 
+from skillpath.adapters.goals_json import load_goals
 from skillpath.adapters.skills_json import load_skill_graph
+from skillpath.adapters.sqlite_profiles import SqliteProfiles
 from skillpath.config import Settings
 from skillpath.web.app import create_app
 
 
 def build_app(settings: Settings | None = None) -> FastAPI:
     settings = settings or Settings.from_env()
-    return create_app(skill_graph=load_skill_graph(settings.skills_file))
+    graph = load_skill_graph(settings.skills_file)
+    return create_app(
+        skill_graph=graph,
+        goals=load_goals(settings.goals_file, graph),
+        profiles=SqliteProfiles(settings.database_file),
+    )

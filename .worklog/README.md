@@ -36,7 +36,7 @@ The first command should list the commits for that decision. The second should s
 | | |
 |---|---|
 | Stack you built in | Python 3.13 (FastAPI) |
-| Interface (API, CLI, UI, other) | HTTP API, with a small web page planned |
+| Interface (API, CLI, UI, other) | Web pages, plus a small JSON API for the skill graph |
 | Coding agent(s) and model(s) | Claude Code: Claude Opus 5.5 in the main session, with a Claude Fable sub-agent |
 | LLM used in the agent feature | Not chosen yet |
 | Extensions built, if any | None yet |
@@ -54,7 +54,7 @@ Copy the block below once per decision.
 - **Choice:** Python.
 - **Why:** Python has the more mature LLM libraries, which matters for the agent feature, and it has widely shared style conventions (PEP 8, type hints, one common formatter), which gives "idiomatic" a clear target. Trade-off: it is a stack I am learning as I go.
 - **Agent's role:** The agent recommended Python for its LLM libraries and shared style conventions, and I agreed.
-- **Commits:**
+- **Commits:** `b373b02`
 - **Looking back:**
 
 ---
@@ -68,7 +68,7 @@ Copy the block below once per decision.
 - **Choice:** (c).
 - **Why:** (a) is the fastest start, but nothing would stop LLM or database calls spreading into handlers, and the core could not be tested without HTTP. (b) reads as Java written in Python and adds files with no behaviour. (c) keeps the core free of frameworks and testable with plain objects, and the rule is enforced by `make check` instead of by review. Trade-offs: more files than a flat app, one extra dev dependency, and separate response schemas at the HTTP edge that repeat some domain fields.
 - **Agent's role:** I asked for clean architecture, SOLID and idiomatic Python, and for a Fable sub-agent to build the foundations. The sub-agent proposed this shape, built one reference slice (the skill graph over HTTP) for later sessions to copy, and wrote the conventions into `AGENTS.md`.
-- **Commits:**
+- **Commits:** `b373b02`
 - **Looking back:**
 
 ---
@@ -82,6 +82,34 @@ Copy the block below once per decision.
 - **Choice:** a category. The domain model exposes groups and children, and nothing in it implies order.
 - **Why:** the links are not reliable prerequisites (RabbitMQ sits under DevOps), and the data has no levels. Building order on them would produce paths that look confident and are wrong. Trade-off: the ordering of a path is still an open problem for the learning-path work.
 - **Agent's role:** the agent inspected the file and reported what the parent link does and does not mean; the foundations were built on that reading.
+- **Commits:** `b373b02`
+- **Looking back:**
+
+---
+
+### D4. Render the pages in Python instead of building a separate frontend
+
+- **When:** day 1
+- **Area:** interface
+- **Context:** all five capabilities have to be shown on screen, and judges score how idiomatic the Python is.
+- **Options considered:** a React frontend calling a JSON API; HTML pages rendered by FastAPI with Jinja2.
+- **Choice:** pages rendered with Jinja2, using plain forms and no JavaScript.
+- **Why:** nearly all the code stays in the language being judged, and there is one app to run. Trade-off: every change reloads the page.
+- **Agent's role:** the agent proposed this in the product plan (`docs/PRD.md`), and I approved the plan.
+- **Commits:**
+- **Looking back:**
+
+---
+
+### D5. Ready-made goals in a hand-written file
+
+- **When:** day 1
+- **Area:** data
+- **Context:** gap analysis compares a developer with a goal, but `skills.json` doesn't say which skills any goal needs.
+- **Options considered:** ask an LLM for the skills each time; a small file of goals that the developer can adjust.
+- **Choice:** the file (`goals.json`). Developers can add or remove skills from the list they get.
+- **Why:** gaps are the same every time and work without an LLM. Trade-off: only a few goals to choose from.
+- **Agent's role:** the agent proposed this and the three starting goals in the product plan, and I approved the plan.
 - **Commits:**
 - **Looking back:**
 

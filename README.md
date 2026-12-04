@@ -8,13 +8,13 @@ hackathon; the original brief is kept unedited in
 ## Stack
 
 **Python 3.13** with **FastAPI**, served by uvicorn. Tooling: uv, ruff, mypy,
-import-linter and pytest. Planned: SQLite (standard library) for profiles and
-progress, and a small web page.
+import-linter and pytest. Pages are rendered with Jinja2, and profiles are kept
+in SQLite.
 
 ## Status
 
-Foundations and one reference slice: the skill graph from `skills.json`,
-served over HTTP. The five core capabilities are built on top of this.
+Working: skill profiles and gap analysis. Next: learning paths, progress and the
+AI coach. The full plan is in [docs/PRD.md](docs/PRD.md).
 
 ## Run it locally
 
@@ -29,12 +29,15 @@ uv run uvicorn skillpath.main:build_app --factory --reload
 
 Then open:
 
+- <http://127.0.0.1:8000> for the app
 - <http://127.0.0.1:8000/api/skills> for every skill
 - <http://127.0.0.1:8000/api/skills/33> for one skill with its groups and children
 - <http://127.0.0.1:8000/docs> for interactive API docs
 
-Run these from the repository root, where `skills.json` lives. To load the
-skills from another place, set `SKILLPATH_SKILLS_FILE` to its path.
+Run these from the repository root, where `skills.json` and `goals.json` live.
+Profiles are saved in `skillpath.db`, created on first run; delete it to start
+over. To use other files, set `SKILLPATH_SKILLS_FILE`, `SKILLPATH_GOALS_FILE` or
+`SKILLPATH_DATABASE_FILE`.
 
 ## Check it
 
@@ -51,8 +54,8 @@ the tests, and stops at the first failure. `make fmt` applies formatting.
 src/skillpath/
   domain/        the model and its rules; standard library only
   application/   use cases, written as plain functions over the domain
-  adapters/      outbound I/O: the skills file now; SQLite and the LLM later
-  web/           inbound HTTP: routes, response schemas, error mapping
+  adapters/      outbound I/O: data files and SQLite now; the LLM later
+  web/           inbound HTTP: pages, API routes, error mapping
   config.py      settings read from environment variables
   main.py        wires the layers together
 tests/           mirrors src/skillpath/

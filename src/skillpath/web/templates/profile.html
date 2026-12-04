@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+{% set profile = overview.profile %}
+{% set goal = overview.goal %}
+{% set gaps = overview.gaps %}
+{% set url = "/profiles/" ~ profile.id %}
+
+{% macro skill_form(action, button, level_label) %}
+<form class="fields" method="post" action="{{ action }}">
+  <label>Skill
+    <select name="skill_id">
+      {% for skill in skills %}
+      <option value="{{ skill.id }}">{{ skill.name }}</option>
+      {% endfor %}
+    </select>
+  </label>
+  <label>{{ level_label }}
+    <select name="level">
+      {% for level in levels %}
+      <option value="{{ level.value }}">{{ level.label }}</option>
+      {% endfor %}
+    </select>
+  </label>
+  <button>{{ button }}</button>
+</form>
+{% endmacro %}
+
+{% block title %}{{ profile.nickname }} – Skillpath{% endblock %}
+{% block content %}
+<h1>{{ profile.nickname }}</h1>
+<p class="muted">{{ profile.years_experience }} {{ "year" if profile.years_experience == 1 else "years" }} of experience</p>
+
+<section>
+  <h2>Goal: {{ goal.title }}</h2>
+  <form class="fields" method="post" action="{{ url }}/goal">
+    <label>Switch to another goal
+      <select name="goal_id">
+        {% for option in goals.values() %}
+        <option value="{{ option.id }}"{% if option.id == goal.id %} selected{% endif %}>{{ option.title }} ({{ option.kind }})</option>
+        {% endfor %}
+      </select>
+    </label>
+    <button>Change goal</button>
+  </form>
+</section>
+
+<div class="columns">
+  <section>
+    <h2>What you know</h2>
+    {% if overview.known %}
+    <ul>
+      {% for skill, level in overview.known %}
+      <li>
+        <span>{{ skill.name }} <span class="muted">{{ level.label }}</span></span>
+        <form method="post" action="{{ url }}/skills/{{ skill.id }}/remove">
+          <button class="quiet" aria-label="Remove {{ skill.name }} from what you know">Remove</button>
+        </form>
+      </li>
+      {% endfor %}
+    </ul>
+    {% else %}
+    <p class="muted">Add the skills you already have.</p>
+    {% endif %}
+    {{ skill_form(url ~ "/skills", "Add skill", "Your level") }}
+  </section>
+
+  <section>
+    <h2>What you're missing ({{ gaps.missing | length }})</h2>
+    {% if gaps.missing %}
+    <ul>
+      {% for gap in gaps.missing %}
+      <li>
+        <span>{{ gap.skill.name }}
+          <span class="muted">{% if gap.current %}{{ gap.current.label }} → {% endif %}{{ gap.target.label }}</span>
+        </span>
+        <form method="post" action="{{ url }}/gaps/{{ gap.skill.id }}/remove">
+          <button class="quiet" aria-label="Remove {{ gap.skill.name }} from what you're missing">Remove</button>
+        </form>
+      </li>
+      {% endfor %}
+    </ul>
+    {% else %}
+    <p>You have every skill this goal needs.</p>
+    {% endif %}
+    {{ skill_form(url ~ "/gaps", "Add to list", "Level to reach") }}
+
+    {% if gaps.removed %}
+    <h2 style="margin-top: 1.5rem">Removed from your list</h2>
+    <ul>
+      {% for gap in gaps.removed %}
+      <li>
+        <span>{{ gap.skill.name }} <span class="muted">{{ gap.target.label }}</span></span>
+        <form method="post" action="{{ url }}/gaps">
+          <input type="hidden" name="skill_id" value="{{ gap.skill.id }}">
+          <input type="hidden" name="level" value="{{ gap.target.value }}">
+          <button class="quiet" aria-label="Put {{ gap.skill.name }} back on your list">Put back</button>
+        </form>
+      </li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

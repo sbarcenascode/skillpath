@@ -9,13 +9,19 @@ from skillpath.adapters.skills_json import SkillsFileError
 from skillpath.config import Settings
 from skillpath.main import build_app
 
-REAL_SKILLS_FILE = Path(__file__).parents[1] / "skills.json"
+REPOSITORY_ROOT = Path(__file__).parents[1]
 
 
-def test_app_serves_the_challenge_skill_graph() -> None:
-    client = TestClient(build_app(Settings(skills_file=REAL_SKILLS_FILE)))
+def test_app_serves_the_real_skills_and_goals(tmp_path: Path) -> None:
+    settings = Settings(
+        skills_file=REPOSITORY_ROOT / "skills.json",
+        goals_file=REPOSITORY_ROOT / "goals.json",
+        database_file=tmp_path / "test.db",
+    )
+    client = TestClient(build_app(settings))
 
     assert len(client.get("/api/skills").json()) == 100
+    assert "Python backend developer" in client.get("/").text
 
 
 def test_app_refuses_to_start_without_its_skills_file(tmp_path: Path) -> None:

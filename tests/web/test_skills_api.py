@@ -3,13 +3,17 @@
 import pytest
 from fastapi.testclient import TestClient
 
+from skillpath.application.profiles import ProfileRepository
+from skillpath.domain.goals import GoalCatalog
 from skillpath.domain.skills import SkillGraph
 from skillpath.web.app import create_app
 
 
 @pytest.fixture
-def client(graph: SkillGraph) -> TestClient:
-    return TestClient(create_app(skill_graph=graph))
+def client(
+    graph: SkillGraph, goals: GoalCatalog, profiles: ProfileRepository
+) -> TestClient:
+    return TestClient(create_app(skill_graph=graph, goals=goals, profiles=profiles))
 
 
 def test_list_returns_every_skill_ordered_by_name(client: TestClient) -> None:

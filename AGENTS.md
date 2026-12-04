@@ -30,8 +30,8 @@ Every new dependency needs a reason you can state in one sentence.
 src/skillpath/
   domain/        model and rules. Standard library only.
   application/   use cases: plain functions over the domain. No I/O.
-  adapters/      outbound I/O (files; later SQLite and the LLM client)
-  web/           inbound HTTP: routers, request/response schemas, error mapping
+  adapters/      outbound I/O (files, SQLite; later the LLM client)
+  web/           inbound HTTP: pages, API routes, templates, error mapping
   config.py      settings from SKILLPATH_* environment variables
   main.py        composition root: the only module that knows every layer
 tests/           mirrors the tree above
@@ -71,7 +71,9 @@ Copy the skills slice. Read these four files first, in this order:
 ### When a use case needs I/O (database, LLM)
 
 The skills slice has no port because its data is loaded once and passed in as
-a value. Storage and the LLM are different: the use case must call out. Then:
+a value. Storage and the LLM are different: the use case must call out. Copy
+`ProfileRepository` (`application/profiles.py`), `adapters/sqlite_profiles.py`
+and the in-memory stand-in in `tests/conftest.py`:
 
 - Declare what the use case needs as a `typing.Protocol` in the application
   module that uses it, named for the role (`ProfileRepository`,
@@ -93,9 +95,10 @@ fake that raises.
 
 ### Planned locations (create them when needed, not before)
 
-Profiles, gap analysis, paths and progress each get a `domain/` module and an
-`application/` module. SQLite lives in `adapters/sqlite_*.py`; database files
-are ignored by git. The web page is served by `web/`.
+Paths and progress each get a `domain/` module and an `application/` module.
+SQLite lives in `adapters/sqlite_*.py`; database files are ignored by git. Pages
+follow `web/profiles.py`: a form posts, the handler calls one use case, then
+redirects back to the page.
 
 ## Conventions
 

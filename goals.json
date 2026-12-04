@@ -1,0 +1,40 @@
+[
+  {
+    "id": "python-backend",
+    "kind": "role",
+    "title": "Python backend developer",
+    "skills": {
+      "Python": "advanced",
+      "FastAPI": "intermediate",
+      "SQL": "intermediate",
+      "PostgreSQL": "intermediate",
+      "REST API": "advanced",
+      "Docker": "intermediate",
+      "Git": "intermediate"
+    }
+  },
+  {
+    "id": "document-assistant",
+    "kind": "project",
+    "title": "Assistant that answers questions about documents",
+    "skills": {
+      "Python": "intermediate",
+      "FastAPI": "intermediate",
+      "Prompt Engineering": "intermediate",
+      "RAG": "intermediate",
+      "AI Engineering": "beginner"
+    }
+  },
+  {
+    "id": "go-services",
+    "kind": "new stack",
+    "title": "Go services",
+    "skills": {
+      "Golang": "advanced",
+      "REST API": "intermediate",
+      "PostgreSQL": "intermediate",
+      "Docker": "intermediate",
+      "Microservices": "intermediate"
+    }
+  }
+]

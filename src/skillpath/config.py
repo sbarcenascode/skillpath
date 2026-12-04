@@ -15,6 +15,8 @@ from typing import Self
 @dataclass(frozen=True, slots=True)
 class Settings:
     skills_file: Path = Path("skills.json")
+    goals_file: Path = Path("goals.json")
+    database_file: Path = Path("skillpath.db")
 
     @classmethod
     def from_env(cls, env: Mapping[str, str] = os.environ) -> Self:
@@ -22,4 +24,8 @@ class Settings:
         defaults = cls()
         return cls(
             skills_file=Path(env.get("SKILLPATH_SKILLS_FILE", defaults.skills_file)),
+            goals_file=Path(env.get("SKILLPATH_GOALS_FILE", defaults.goals_file)),
+            database_file=Path(
+                env.get("SKILLPATH_DATABASE_FILE", defaults.database_file)
+            ),
         )
