@@ -31,7 +31,7 @@ src/skillpath/
   domain/        model and rules. Standard library only.
   application/   use cases: plain functions over the domain. No I/O.
   adapters/      outbound I/O (files, SQLite, the Claude API)
-  web/           inbound HTTP: pages, API routes, templates, error mapping
+  web/           inbound HTTP: pages, API routes, templates, styles, errors
   config.py      settings from SKILLPATH_* environment variables
   main.py        composition root: the only module that knows every layer
 tests/           mirrors the tree above

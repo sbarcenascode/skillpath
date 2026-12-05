@@ -4,7 +4,10 @@ This module knows about HTTP and nothing about where its collaborators come
 from: `skillpath.main` passes the real ones, tests pass small stand-ins.
 """
 
+from pathlib import Path
+
 from fastapi import FastAPI
+from fastapi.staticfiles import StaticFiles
 
 from skillpath.application.coaching import Coach
 from skillpath.application.profiles import ProfileRepository
@@ -34,4 +37,5 @@ def create_app(
     app.include_router(skills.router)
     app.include_router(profile_pages.router)
     app.include_router(paths.router)
+    app.mount("/static", StaticFiles(directory=Path(__file__).parent / "static"))
     return app

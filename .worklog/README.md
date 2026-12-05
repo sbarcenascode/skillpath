@@ -94,7 +94,7 @@ Copy the block below once per decision.
 - **Context:** all five capabilities have to be shown on screen, and judges score how idiomatic the Python is.
 - **Options considered:** a React frontend calling a JSON API; HTML pages rendered by FastAPI with Jinja2.
 - **Choice:** pages rendered with Jinja2, using plain forms and no JavaScript.
-- **Why:** nearly all the code stays in the language being judged, and there is one app to run. Trade-off: every change reloads the page.
+- **Why:** nearly all the code stays in the language being judged, and there is one app to run. Trade-off: every change reloads the page. One exception was added later: a line of JavaScript that shows the AI coach is working.
 - **Agent's role:** the agent proposed this in the product plan (`docs/PRD.md`), and I approved the plan.
 - **Commits:** `a8bf202`
 - **Looking back:**
@@ -152,7 +152,7 @@ Copy the block below once per decision.
 - **Choice:** the second. Code checks the answer against the standard path, and any failure leaves that path in place.
 - **Why:** the two paths can be compared step by step, and a bad answer can't invent skills or add hours. Trade-off: the coach can't suggest a skill that isn't already on the path.
 - **Agent's role:** the agent proposed this in the product plan, which I approved, and built it.
-- **Commits:**
+- **Commits:** `ea96c05`
 - **Looking back:**
 
 ## Anything else

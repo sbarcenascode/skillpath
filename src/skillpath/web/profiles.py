@@ -26,9 +26,13 @@ def _show_profile(profile_id: str) -> RedirectResponse:
 
 
 @router.get("/")
-def home(request: Request, profiles: ProfilesDep, goals: GoalsDep) -> HTMLResponse:
+def home(
+    request: Request, profiles: ProfilesDep, goals: GoalsDep, graph: SkillGraphDep
+) -> HTMLResponse:
     return templates.TemplateResponse(
-        request, "home.html", {"profiles": profiles.list_all(), "goals": goals}
+        request,
+        "home.html",
+        {"profiles": profiles.list_all(), "goals": goals, "graph": graph},
     )
 
 

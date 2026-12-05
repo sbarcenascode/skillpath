@@ -1,32 +1,37 @@
 {% extends "base.html" %}
 {% block content %}
-<h1>Get from what you know to where you want to go</h1>
-<p class="muted">Pick a goal and see which skills you're missing.</p>
+<h1>Learn what your goal needs, and skip what you know</h1>
+<p class="muted">Tell Skillpath your skills and where you want to go. It finds what's missing and puts it in order.</p>
 
 <section>
   <h2>Create a profile</h2>
-  <form class="fields" method="post" action="/profiles">
-    <label>Nickname
-      <input name="nickname" required maxlength="40" autocomplete="off">
-    </label>
-    <label>Years of experience
-      <input name="years_experience" type="number" required min="0" max="60">
-    </label>
-    <label>Goal
-      <select name="goal_id">
-        {% for goal in goals.values() %}
-        <option value="{{ goal.id }}">{{ goal.title }} ({{ goal.kind }})</option>
-        {% endfor %}
-      </select>
-    </label>
-    <button>Create profile</button>
+  <form method="post" action="/profiles">
+    <fieldset class="goals">
+      <legend>Goal</legend>
+      {% for goal in goals.values() %}
+      <label>
+        <input type="radio" name="goal_id" value="{{ goal.id }}" required{% if loop.first %} checked{% endif %}>
+        <b>{{ goal.title }}</b>
+        <span class="muted">{{ goal.kind | capitalize }}: {% for id in goal.requirements %}{{ graph.get(id).name }}{{ ", " if not loop.last }}{% endfor %}</span>
+      </label>
+      {% endfor %}
+    </fieldset>
+    <div class="fields">
+      <label>Nickname
+        <input name="nickname" required maxlength="40" autocomplete="off">
+      </label>
+      <label>Years of experience
+        <input name="years_experience" type="number" required min="0" max="60">
+      </label>
+      <button class="main">Create profile</button>
+    </div>
   </form>
 </section>
 
 {% if profiles %}
 <section>
-  <h2>Profiles</h2>
-  <ul>
+  <h2>Continue a path</h2>
+  <ul class="rows">
     {% for profile in profiles %}
     <li>
       <a href="/profiles/{{ profile.id }}">{{ profile.nickname }}</a>

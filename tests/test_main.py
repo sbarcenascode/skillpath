@@ -23,6 +23,7 @@ def test_app_serves_the_real_skills_and_goals(tmp_path: Path) -> None:
 
     assert len(client.get("/api/skills").json()) == 100
     assert "Python backend developer" in client.get("/").text
+    assert client.get("/static/style.css").is_success
 
 
 def test_app_refuses_to_start_without_its_skills_file(tmp_path: Path) -> None:
