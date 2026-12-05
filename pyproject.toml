@@ -19,7 +19,7 @@ build-backend = "uv_build"
 # --- Ruff: formatter and linter -------------------------------------------
 [tool.ruff]
 target-version = "py313"
-src = ["src", "tests"]
+src = ["src", "tests", "design_tokens"]
 
 [tool.ruff.lint]
 select = [
@@ -45,7 +45,7 @@ ban-relative-imports = "all"
 # --- mypy: static types ----------------------------------------------------
 [tool.mypy]
 strict = true
-files = ["src", "tests"]
+files = ["src", "tests", "design_tokens"]
 plugins = ["pydantic.mypy"]
 # Name test modules by their folder, so tests/domain/test_profiles.py and
 # tests/application/test_profiles.py can both exist.
@@ -55,6 +55,8 @@ explicit_package_bases = true
 # --- pytest ----------------------------------------------------------------
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+# The repository root, so tests can import the design_tokens build tool.
+pythonpath = ["."]
 addopts = ["--import-mode=importlib", "--strict-markers", "--strict-config", "-ra"]
 xfail_strict = true
 

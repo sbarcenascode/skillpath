@@ -8,17 +8,18 @@
 {% set coach_is_next = not adapted and not coach_failed %}
 {% block title %}Learning path for {{ profile.nickname }} – Skillpath{% endblock %}
 {% block content %}
-<p><a href="{{ url }}">← {{ profile.nickname }}'s skills</a></p>
+<a class="back" href="{{ url }}">← {{ profile.nickname }}'s skills</a>
+<p class="eyebrow quiet">Learning path · {{ overview.goal.kind }}</p>
 <h1>Your path to: {{ overview.goal.title }}</h1>
 
 {% if path.steps %}
-<p class="muted">{{ progress.done | length }} done, {{ path.steps | length }} to go. About {{ (adapted or path).total_hours }} hours left, as a rough estimate.</p>
+<p class="summary">{{ progress.done | length }} done, {{ path.steps | length }} to go. About {{ (adapted or path).total_hours }} hours left, as a rough estimate.</p>
 {% else %}
 <p>You have every skill on your list. Pick a new goal or add more skills to keep going.</p>
 {% endif %}
 
 {% if progress.added or progress.removed %}
-<section class="notice">
+<section class="alert info">
   <h2>Your path changed since you last finished a step</h2>
   {% if progress.added %}<div>Added: {{ progress.added | map(attribute="name") | join(", ") }}</div>{% endif %}
   {% if progress.removed %}<div>Removed: {{ progress.removed | map(attribute="name") | join(", ") }}</div>{% endif %}
@@ -30,13 +31,13 @@
 <section>
   <h2>Adapted by the AI coach</h2>
   <dl class="compare">
-    <div><dt class="muted">Standard path</dt><dd class="muted">{{ path.total_hours }} hours</dd></div>
-    <div><dt>Your path</dt><dd>{{ adapted.total_hours }} hours</dd></div>
+    <div><dt class="eyebrow">Standard path</dt><dd class="quiet">{{ path.total_hours }} hours</dd></div>
+    <div><dt class="eyebrow">Your path</dt><dd><span class="text-gradient-hero">{{ adapted.total_hours }} hours</span></dd></div>
   </dl>
   <p class="muted">These are suggestions. Steps stay on your path until you skip them or mark them done.</p>
 </section>
 {% elif path.steps %}
-<section{% if coach_failed %} class="notice"{% endif %}>
+<section{% if coach_failed %} class="alert warning"{% endif %}>
   {% if coach_failed %}
   <h2>The AI coach isn't available right now</h2>
   <p>Your standard path is below and works as usual.</p>
@@ -46,8 +47,8 @@
   {% endif %}
   {# The page's only JavaScript: the answer can take a minute, so show it's on its way. #}
   <form method="post" action="{{ url }}/path/coach"
-        onsubmit="const button = this.querySelector('button'); button.disabled = true; button.textContent = 'The coach is reading your skills…'">
-    <button{% if coach_is_next %} class="main"{% endif %}>{{ "Try again" if coach_failed else "Adapt my path" }}</button>
+        onsubmit="const button = this.querySelector('button'); button.disabled = true; button.ariaBusy = 'true'; button.textContent = 'The coach is reading your skills'">
+    <button{% if coach_is_next %} class="primary"{% endif %}>{{ "Try again" if coach_failed else "Adapt my path" }}</button>
   </form>
   <p class="muted">This can take a minute. Claude gets your skills, experience and goal, but not your nickname.</p>
 </section>
@@ -67,7 +68,7 @@
 
 <ol class="route">
   {% for skill, level in progress.done %}
-  <li class="done"><div class="step">✓ {{ skill.name }} <span class="muted">{{ level.label }}, done</span></div></li>
+  <li class="done"><div class="step"><strong>{{ skill.name }}</strong><span class="eyebrow done-label"><span class="dot"></span>Done · {{ level.label }}</span></div></li>
   {% endfor %}
 
   {% for step in path.steps %}
@@ -79,22 +80,22 @@
     <div class="step">
       <strong>{{ skill.name }}</strong>
       <span class="muted">{% if step.gap.current %}{{ step.gap.current.label }} → {% endif %}{{ step.gap.target.label }}</span>
-      {% if loop.first %}<span class="badge">Next</span>{% endif %}
-      {% if weeks %}<span class="weeks">{% if weeks.first == weeks.last %}Week {{ weeks.first }}{% else %}Weeks {{ weeks.first }} to {{ weeks.last }}{% endif %}</span>{% endif %}
+      {% if loop.first %}<span class="eyebrow badge">Next</span>{% endif %}
+      {% if weeks %}<span class="eyebrow weeks">{% if weeks.first == weeks.last %}Week {{ weeks.first }}{% else %}Weeks {{ weeks.first }} to {{ weeks.last }}{% endif %}</span>{% endif %}
       <div class="hours" style="--standard: {{ step.hours }}; --planned: {{ planned }}"><div></div></div>
       <div class="muted">{{ planned }} hours{% if planned < step.hours %} instead of {{ step.hours }}{% endif %}{% if step.after %}. Builds on {{ step.after | map(attribute="name") | join(" and ") }}{% endif %}</div>
-      {% if advised %}<p><b>{{ advised.verdict.value }}:</b> {{ advised.reason }}</p>{% endif %}
+      {% if advised %}<p><span class="eyebrow">{{ advised.verdict.value }} ·</span> {{ advised.reason }}</p>{% endif %}
     </div>
     <div class="actions">
       {% if planned == 0 %}
       <form method="post" action="{{ url }}/path/{{ skill.id }}/skip"><button aria-label="Skip {{ skill.name }}">Skip</button></form>
       {% endif %}
-      <form method="post" action="{{ url }}/path/{{ skill.id }}/finish"><button{% if loop.first and not coach_is_next %} class="main"{% endif %} aria-label="Mark {{ skill.name }} as done">Mark done</button></form>
+      <form method="post" action="{{ url }}/path/{{ skill.id }}/finish"><button{% if loop.first and not coach_is_next %} class="primary"{% endif %} aria-label="Mark {{ skill.name }} as done">Mark done</button></form>
     </div>
   </li>
   {% endfor %}
 
-  <li{% if not path.steps %} class="done"{% endif %}><div class="step"><strong>{{ overview.goal.title }}</strong> <span class="muted">Your goal</span></div></li>
+  <li{% if not path.steps %} class="done"{% endif %}><div class="step"><strong>{{ overview.goal.title }}</strong><span class="eyebrow quiet">Your goal</span></div></li>
 </ol>
 
 {% if overview.left_out %}

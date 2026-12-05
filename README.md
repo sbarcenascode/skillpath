@@ -65,6 +65,10 @@ make check
 This runs the format check, the linter, the type checker, the layer rule and
 the tests, and stops at the first failure. `make fmt` applies formatting.
 
+The pages use the Blureffect design system. Its tokens live in
+`design_tokens/tokens/`; after editing one, run `make tokens` to regenerate
+`src/skillpath/web/static/tokens.css`.
+
 ## How the code is organised
 
 ```

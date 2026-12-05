@@ -1,0 +1,1196 @@
+{
+  "color": {
+    "white": {
+      "value": "#ffffff",
+      "type": "color"
+    },
+    "canvas": {
+      "value": "#fcfbfc",
+      "type": "color"
+    },
+    "gray": {
+      "100": {
+        "value": "#f3f3f3",
+        "type": "color"
+      },
+      "200": {
+        "value": "#e7e7e7",
+        "type": "color"
+      }
+    },
+    "slate": {
+      "50": {
+        "value": "#f8fafc",
+        "type": "color"
+      },
+      "100": {
+        "value": "#f1f5f9",
+        "type": "color"
+      },
+      "200": {
+        "value": "#e2e8f0",
+        "type": "color"
+      },
+      "300": {
+        "value": "#cbd5e1",
+        "type": "color"
+      },
+      "400": {
+        "value": "#94a3b8",
+        "type": "color"
+      },
+      "500": {
+        "value": "#64748b",
+        "type": "color"
+      },
+      "600": {
+        "value": "#475569",
+        "type": "color"
+      },
+      "700": {
+        "value": "#334155",
+        "type": "color"
+      },
+      "800": {
+        "value": "#1e293b",
+        "type": "color"
+      },
+      "900": {
+        "value": "#0f172a",
+        "type": "color"
+      },
+      "950": {
+        "value": "#020617",
+        "type": "color"
+      }
+    },
+    "indigo": {
+      "50": {
+        "value": "#f1f2ff",
+        "type": "color"
+      },
+      "100": {
+        "value": "#e4e7ff",
+        "type": "color"
+      },
+      "200": {
+        "value": "#c6ccff",
+        "type": "color"
+      },
+      "300": {
+        "value": "#a8b0ff",
+        "type": "color"
+      },
+      "400": {
+        "value": "#8a94ff",
+        "type": "color"
+      },
+      "500": {
+        "value": "#6e7bff",
+        "type": "color"
+      },
+      "600": {
+        "value": "#5e6ad2",
+        "type": "color"
+      },
+      "700": {
+        "value": "#434fbf",
+        "type": "color"
+      },
+      "800": {
+        "value": "#333c96",
+        "type": "color"
+      },
+      "900": {
+        "value": "#262d70",
+        "type": "color"
+      },
+      "950": {
+        "value": "#1b2050",
+        "type": "color"
+      }
+    },
+    "amber": {
+      "50": {
+        "value": "#fffbeb",
+        "type": "color"
+      },
+      "100": {
+        "value": "#fef3c6",
+        "type": "color"
+      },
+      "200": {
+        "value": "#f3e3a9",
+        "type": "color"
+      },
+      "300": {
+        "value": "#ebd483",
+        "type": "color"
+      },
+      "400": {
+        "value": "#e3c45b",
+        "type": "color"
+      },
+      "500": {
+        "value": "#d4af37",
+        "type": "color"
+      },
+      "600": {
+        "value": "#d97706",
+        "type": "color"
+      },
+      "700": {
+        "value": "#8a6d14",
+        "type": "color"
+      },
+      "800": {
+        "value": "#6e5714",
+        "type": "color"
+      },
+      "900": {
+        "value": "#4a3a0d",
+        "type": "color"
+      },
+      "950": {
+        "value": "#2e2408",
+        "type": "color"
+      }
+    },
+    "green": {
+      "50": {
+        "value": "#e8f7f0",
+        "type": "color"
+      },
+      "100": {
+        "value": "#cfefe0",
+        "type": "color"
+      },
+      "200": {
+        "value": "#9fdfc1",
+        "type": "color"
+      },
+      "300": {
+        "value": "#66cc9e",
+        "type": "color"
+      },
+      "400": {
+        "value": "#33b57d",
+        "type": "color"
+      },
+      "500": {
+        "value": "#0f9e63",
+        "type": "color"
+      },
+      "600": {
+        "value": "#0c7e4f",
+        "type": "color"
+      },
+      "700": {
+        "value": "#0a6540",
+        "type": "color"
+      },
+      "800": {
+        "value": "#084d31",
+        "type": "color"
+      },
+      "900": {
+        "value": "#043824",
+        "type": "color"
+      },
+      "950": {
+        "value": "#022517",
+        "type": "color"
+      }
+    },
+    "blue": {
+      "50": {
+        "value": "#edf3fd",
+        "type": "color"
+      },
+      "100": {
+        "value": "#dbe7fb",
+        "type": "color"
+      },
+      "200": {
+        "value": "#b7cff7",
+        "type": "color"
+      },
+      "300": {
+        "value": "#93b7f2",
+        "type": "color"
+      },
+      "400": {
+        "value": "#719eed",
+        "type": "color"
+      },
+      "500": {
+        "value": "#4f85e8",
+        "type": "color"
+      },
+      "600": {
+        "value": "#3568c7",
+        "type": "color"
+      },
+      "700": {
+        "value": "#2850a0",
+        "type": "color"
+      },
+      "800": {
+        "value": "#1d3b77",
+        "type": "color"
+      },
+      "900": {
+        "value": "#132750",
+        "type": "color"
+      },
+      "950": {
+        "value": "#0c1a38",
+        "type": "color"
+      }
+    },
+    "red": {
+      "50": {
+        "value": "#fdf1f3",
+        "type": "color"
+      },
+      "100": {
+        "value": "#fbd9df",
+        "type": "color"
+      },
+      "200": {
+        "value": "#f7b3bf",
+        "type": "color"
+      },
+      "300": {
+        "value": "#f18ca0",
+        "type": "color"
+      },
+      "400": {
+        "value": "#eb7085",
+        "type": "color"
+      },
+      "500": {
+        "value": "#e5556b",
+        "type": "color"
+      },
+      "600": {
+        "value": "#be3049",
+        "type": "color"
+      },
+      "700": {
+        "value": "#9a2138",
+        "type": "color"
+      },
+      "800": {
+        "value": "#711828",
+        "type": "color"
+      },
+      "900": {
+        "value": "#4b101b",
+        "type": "color"
+      },
+      "950": {
+        "value": "#300a11",
+        "type": "color"
+      }
+    },
+    "magenta": {
+      "value": "#b15ac4",
+      "type": "color"
+    },
+    "violet": {
+      "value": "#8a63d8",
+      "type": "color"
+    },
+    "violet-soft": {
+      "value": "#9879d5",
+      "type": "color"
+    },
+    "violet-deep": {
+      "value": "#5a1f82",
+      "type": "color"
+    },
+    "dark": {
+      "1": {
+        "value": "#211a33",
+        "type": "color"
+      },
+      "2": {
+        "value": "#2a2340",
+        "type": "color"
+      },
+      "3": {
+        "value": "#1a1429",
+        "type": "color"
+      },
+      "4": {
+        "value": "#342b50",
+        "type": "color"
+      }
+    },
+    "avatar-dark": {
+      "value": "#1c2030",
+      "type": "color"
+    },
+    "transparents": {
+      "black": {
+        "5": {
+          "value": "#00000008",
+          "type": "color"
+        }
+      },
+      "slate": {
+        "5": {
+          "value": "#0f172a05",
+          "type": "color"
+        },
+        "25": {
+          "value": "#0f172a0a",
+          "type": "color"
+        },
+        "40": {
+          "value": "#0f172a0f",
+          "type": "color"
+        },
+        "50": {
+          "value": "#0f172a14",
+          "type": "color"
+        },
+        "100": {
+          "value": "#0f172a1f",
+          "type": "color"
+        },
+        "200": {
+          "value": "#0f172a38",
+          "type": "color"
+        },
+        "500": {
+          "value": "#0f172a70",
+          "type": "color"
+        },
+        "700": {
+          "value": "#0f172aa3",
+          "type": "color"
+        },
+        "900": {
+          "value": "#0f172ae6",
+          "type": "color"
+        }
+      },
+      "white": {
+        "5": {
+          "value": "#ffffff05",
+          "type": "color"
+        },
+        "25": {
+          "value": "#ffffff0a",
+          "type": "color"
+        },
+        "50": {
+          "value": "#ffffff14",
+          "type": "color"
+        },
+        "100": {
+          "value": "#ffffff1f",
+          "type": "color"
+        },
+        "200": {
+          "value": "#ffffff38",
+          "type": "color"
+        },
+        "500": {
+          "value": "#ffffff70",
+          "type": "color"
+        },
+        "700": {
+          "value": "#ffffffa3",
+          "type": "color"
+        },
+        "900": {
+          "value": "#ffffffe6",
+          "type": "color"
+        }
+      },
+      "indigo": {
+        "5": {
+          "value": "#6e7bff0d",
+          "type": "color"
+        },
+        "20": {
+          "value": "#6e7bff33",
+          "type": "color"
+        },
+        "45": {
+          "value": "#6e7bff73",
+          "type": "color"
+        },
+        "80": {
+          "value": "#6e7bffcc",
+          "type": "color"
+        }
+      },
+      "blue": {
+        "5": {
+          "value": "#3568c70d",
+          "type": "color"
+        },
+        "20": {
+          "value": "#3568c733",
+          "type": "color"
+        },
+        "80": {
+          "value": "#3568c7cc",
+          "type": "color"
+        }
+      },
+      "green": {
+        "5": {
+          "value": "#0f9e630d",
+          "type": "color"
+        },
+        "20": {
+          "value": "#0f9e6333",
+          "type": "color"
+        },
+        "80": {
+          "value": "#0f9e63cc",
+          "type": "color"
+        }
+      },
+      "warning": {
+        "5": {
+          "value": "#8a6d141f",
+          "type": "color"
+        },
+        "20": {
+          "value": "#8a6d1433",
+          "type": "color"
+        },
+        "80": {
+          "value": "#8a6d14cc",
+          "type": "color"
+        }
+      },
+      "red": {
+        "5": {
+          "value": "#be30490d",
+          "type": "color"
+        },
+        "20": {
+          "value": "#be304933",
+          "type": "color"
+        },
+        "80": {
+          "value": "#be3049cc",
+          "type": "color"
+        }
+      }
+    },
+    "transparent": {
+      "value": "#ffffff00",
+      "type": "color"
+    },
+    "glass": {
+      "fill": {
+        "value": "#ffffffb8",
+        "type": "color"
+      },
+      "border": {
+        "value": "#0000001c",
+        "type": "color"
+      }
+    },
+    "surface-cool": {
+      "value": "#f1f3fa",
+      "type": "color"
+    },
+    "mint": {
+      "value": "#5be3a7",
+      "type": "color"
+    },
+    "mint-deep": {
+      "value": "#2e8c68",
+      "type": "color"
+    }
+  },
+  "box-shadow": {
+    "sm": {
+      "color": {
+        "value": "#0f172a0d",
+        "type": "color"
+      },
+      "offset-x": {
+        "value": "0px",
+        "type": "dimension"
+      },
+      "offset-y": {
+        "value": "1px",
+        "type": "dimension"
+      },
+      "blur-radius": {
+        "value": "2px",
+        "type": "dimension"
+      },
+      "spread": {
+        "value": "0px",
+        "type": "dimension"
+      }
+    },
+    "base": {
+      "color": {
+        "value": "#0f172a0f",
+        "type": "color"
+      },
+      "offset-x": {
+        "value": "0px",
+        "type": "dimension"
+      },
+      "offset-y": {
+        "value": "2px",
+        "type": "dimension"
+      },
+      "blur-radius": {
+        "value": "6px",
+        "type": "dimension"
+      },
+      "spread": {
+        "value": "0px",
+        "type": "dimension"
+      }
+    },
+    "md": {
+      "color": {
+        "value": "#0f172a0f",
+        "type": "color"
+      },
+      "offset-x": {
+        "value": "0px",
+        "type": "dimension"
+      },
+      "offset-y": {
+        "value": "4px",
+        "type": "dimension"
+      },
+      "blur-radius": {
+        "value": "12px",
+        "type": "dimension"
+      },
+      "spread": {
+        "value": "0px",
+        "type": "dimension"
+      }
+    },
+    "lg": {
+      "color": {
+        "value": "#0f172a2e",
+        "type": "color"
+      },
+      "offset-x": {
+        "value": "0px",
+        "type": "dimension"
+      },
+      "offset-y": {
+        "value": "18px",
+        "type": "dimension"
+      },
+      "blur-radius": {
+        "value": "40px",
+        "type": "dimension"
+      },
+      "spread": {
+        "value": "-14px",
+        "type": "dimension"
+      }
+    },
+    "xl": {
+      "color": {
+        "value": "#0f172a1f",
+        "type": "color"
+      },
+      "offset-x": {
+        "value": "0px",
+        "type": "dimension"
+      },
+      "offset-y": {
+        "value": "24px",
+        "type": "dimension"
+      },
+      "blur-radius": {
+        "value": "56px",
+        "type": "dimension"
+      },
+      "spread": {
+        "value": "-8px",
+        "type": "dimension"
+      }
+    },
+    "2xl": {
+      "color": {
+        "value": "#0f172a29",
+        "type": "color"
+      },
+      "offset-x": {
+        "value": "0px",
+        "type": "dimension"
+      },
+      "offset-y": {
+        "value": "32px",
+        "type": "dimension"
+      },
+      "blur-radius": {
+        "value": "72px",
+        "type": "dimension"
+      },
+      "spread": {
+        "value": "-12px",
+        "type": "dimension"
+      }
+    },
+    "pill": {
+      "color": {
+        "value": "#1118271f",
+        "type": "color"
+      },
+      "offset-x": {
+        "value": "0px",
+        "type": "dimension"
+      },
+      "offset-y": {
+        "value": "13px",
+        "type": "dimension"
+      },
+      "blur-radius": {
+        "value": "32px",
+        "type": "dimension"
+      },
+      "spread": {
+        "value": "-15px",
+        "type": "dimension"
+      }
+    },
+    "dark-btn": {
+      "color": {
+        "value": "#0000001a",
+        "type": "color"
+      },
+      "offset-x": {
+        "value": "0px",
+        "type": "dimension"
+      },
+      "offset-y": {
+        "value": "4px",
+        "type": "dimension"
+      },
+      "blur-radius": {
+        "value": "12px",
+        "type": "dimension"
+      },
+      "spread": {
+        "value": "0px",
+        "type": "dimension"
+      }
+    },
+    "ring": {
+      "color": {
+        "value": "#6e7bff73",
+        "type": "color"
+      },
+      "offset-x": {
+        "value": "0px",
+        "type": "dimension"
+      },
+      "offset-y": {
+        "value": "0px",
+        "type": "dimension"
+      },
+      "blur-radius": {
+        "value": "0px",
+        "type": "dimension"
+      },
+      "spread": {
+        "value": "3px",
+        "type": "dimension"
+      }
+    },
+    "panel-seat": {
+      "color": {
+        "value": "#0f172a0a",
+        "type": "color"
+      },
+      "offset-x": {
+        "value": "0px",
+        "type": "dimension"
+      },
+      "offset-y": {
+        "value": "1px",
+        "type": "dimension"
+      },
+      "blur-radius": {
+        "value": "2px",
+        "type": "dimension"
+      },
+      "spread": {
+        "value": "0px",
+        "type": "dimension"
+      }
+    },
+    "panel-lift": {
+      "color": {
+        "value": "#0f172a0f",
+        "type": "color"
+      },
+      "offset-x": {
+        "value": "0px",
+        "type": "dimension"
+      },
+      "offset-y": {
+        "value": "8px",
+        "type": "dimension"
+      },
+      "blur-radius": {
+        "value": "24px",
+        "type": "dimension"
+      },
+      "spread": {
+        "value": "0px",
+        "type": "dimension"
+      }
+    },
+    "panel-lift-raised": {
+      "color": {
+        "value": "#0f172a1a",
+        "type": "color"
+      },
+      "offset-x": {
+        "value": "0px",
+        "type": "dimension"
+      },
+      "offset-y": {
+        "value": "18px",
+        "type": "dimension"
+      },
+      "blur-radius": {
+        "value": "48px",
+        "type": "dimension"
+      },
+      "spread": {
+        "value": "0px",
+        "type": "dimension"
+      }
+    }
+  },
+  "font": {
+    "family": {
+      "serif": {
+        "value": "Inter",
+        "type": "text"
+      },
+      "default": {
+        "value": "Inter",
+        "type": "text"
+      },
+      "mono": {
+        "value": "JetBrains Mono",
+        "type": "text"
+      }
+    },
+    "weight": {
+      "bolder": {
+        "value": "Bold",
+        "type": "text"
+      },
+      "regular": {
+        "value": "Regular",
+        "type": "text"
+      },
+      "italic": {
+        "value": "Normal Italic",
+        "type": "text"
+      },
+      "bold": {
+        "value": "DemiBold",
+        "type": "text"
+      },
+      "medium": {
+        "value": "Medium",
+        "type": "text"
+      },
+      "normal": {
+        "value": "Normal",
+        "type": "text"
+      },
+      "black": {
+        "value": "800",
+        "type": "text"
+      }
+    },
+    "size": {
+      "2xl": {
+        "value": "24px",
+        "type": "dimension"
+      },
+      "lg": {
+        "value": "18px",
+        "type": "dimension"
+      },
+      "base": {
+        "value": "16px",
+        "type": "dimension"
+      },
+      "xs": {
+        "value": "12px",
+        "type": "dimension"
+      },
+      "4xl": {
+        "value": "32px",
+        "type": "dimension"
+      },
+      "5xl": {
+        "value": "40px",
+        "type": "dimension"
+      },
+      "sm": {
+        "value": "14px",
+        "type": "dimension"
+      },
+      "6xl": {
+        "value": "56px",
+        "type": "dimension"
+      },
+      "7xl": {
+        "value": "72px",
+        "type": "dimension"
+      },
+      "3xl": {
+        "value": "28px",
+        "type": "dimension"
+      },
+      "xl": {
+        "value": "22px",
+        "type": "dimension"
+      }
+    },
+    "letterspacing": {
+      "sm": {
+        "value": "-1px",
+        "type": "dimension"
+      },
+      "none": {
+        "value": "0px",
+        "type": "dimension"
+      },
+      "lg": {
+        "value": "1px",
+        "type": "dimension"
+      },
+      "xl": {
+        "value": "2px",
+        "type": "dimension"
+      },
+      "xs": {
+        "value": "-2px",
+        "type": "dimension"
+      }
+    },
+    "lineheight": {
+      "6xl": {
+        "value": "76px",
+        "type": "dimension"
+      },
+      "5xl": {
+        "value": "60px",
+        "type": "dimension"
+      },
+      "4xl": {
+        "value": "44px",
+        "type": "dimension"
+      },
+      "3xl": {
+        "value": "40px",
+        "type": "dimension"
+      },
+      "2xl": {
+        "value": "36px",
+        "type": "dimension"
+      },
+      "sm": {
+        "value": "20px",
+        "type": "dimension"
+      },
+      "xl": {
+        "value": "32px",
+        "type": "dimension"
+      },
+      "lg": {
+        "value": "28px",
+        "type": "dimension"
+      },
+      "xs": {
+        "value": "16px",
+        "type": "dimension"
+      },
+      "base": {
+        "value": "24px",
+        "type": "dimension"
+      }
+    }
+  },
+  "spacing": {
+    "px": {
+      "value": "1px",
+      "type": "dimension"
+    },
+    "0.5": {
+      "value": "2px",
+      "type": "dimension"
+    },
+    "1": {
+      "value": "4px",
+      "type": "dimension"
+    },
+    "2": {
+      "value": "8px",
+      "type": "dimension"
+    },
+    "3": {
+      "value": "12px",
+      "type": "dimension"
+    },
+    "4": {
+      "value": "16px",
+      "type": "dimension"
+    },
+    "5": {
+      "value": "20px",
+      "type": "dimension"
+    },
+    "6": {
+      "value": "24px",
+      "type": "dimension"
+    },
+    "7": {
+      "value": "28px",
+      "type": "dimension"
+    },
+    "8": {
+      "value": "32px",
+      "type": "dimension"
+    },
+    "9": {
+      "value": "36px",
+      "type": "dimension"
+    },
+    "10": {
+      "value": "40px",
+      "type": "dimension"
+    },
+    "11": {
+      "value": "44px",
+      "type": "dimension"
+    },
+    "12": {
+      "value": "48px",
+      "type": "dimension"
+    },
+    "14": {
+      "value": "56px",
+      "type": "dimension"
+    },
+    "16": {
+      "value": "64px",
+      "type": "dimension"
+    },
+    "18": {
+      "value": "72px",
+      "type": "dimension"
+    },
+    "20": {
+      "value": "80px",
+      "type": "dimension"
+    },
+    "24": {
+      "value": "96px",
+      "type": "dimension"
+    },
+    "28": {
+      "value": "112px",
+      "type": "dimension"
+    },
+    "32": {
+      "value": "128px",
+      "type": "dimension"
+    }
+  },
+  "radius": {
+    "sm": {
+      "value": "5px",
+      "type": "dimension"
+    },
+    "md": {
+      "value": "14px",
+      "type": "dimension"
+    },
+    "base": {
+      "value": "8px",
+      "type": "dimension"
+    },
+    "none": {
+      "value": "0px",
+      "type": "dimension"
+    },
+    "lg": {
+      "value": "16px",
+      "type": "dimension"
+    },
+    "xl": {
+      "value": "20px",
+      "type": "dimension"
+    },
+    "2xl": {
+      "value": "24px",
+      "type": "dimension"
+    },
+    "full": {
+      "value": "9999px",
+      "type": "dimension"
+    }
+  },
+  "borderwidth": {
+    "small": {
+      "value": "1px",
+      "type": "dimension"
+    },
+    "large": {
+      "value": "2px",
+      "type": "dimension"
+    },
+    "medium": {
+      "value": "1.5px",
+      "type": "dimension"
+    }
+  },
+  "size": {
+    "px": {
+      "value": "1px",
+      "type": "dimension"
+    },
+    "0.5": {
+      "value": "2px",
+      "type": "dimension"
+    },
+    "1": {
+      "value": "4px",
+      "type": "dimension"
+    },
+    "2": {
+      "value": "8px",
+      "type": "dimension"
+    },
+    "3": {
+      "value": "12px",
+      "type": "dimension"
+    },
+    "4": {
+      "value": "16px",
+      "type": "dimension"
+    },
+    "5": {
+      "value": "20px",
+      "type": "dimension"
+    },
+    "6": {
+      "value": "24px",
+      "type": "dimension"
+    },
+    "7": {
+      "value": "28px",
+      "type": "dimension"
+    },
+    "8": {
+      "value": "32px",
+      "type": "dimension"
+    },
+    "9": {
+      "value": "36px",
+      "type": "dimension"
+    },
+    "10": {
+      "value": "40px",
+      "type": "dimension"
+    },
+    "11": {
+      "value": "44px",
+      "type": "dimension"
+    },
+    "12": {
+      "value": "48px",
+      "type": "dimension"
+    },
+    "14": {
+      "value": "56px",
+      "type": "dimension"
+    },
+    "16": {
+      "value": "64px",
+      "type": "dimension"
+    },
+    "18": {
+      "value": "72px",
+      "type": "dimension"
+    },
+    "20": {
+      "value": "80px",
+      "type": "dimension"
+    },
+    "24": {
+      "value": "96px",
+      "type": "dimension"
+    },
+    "28": {
+      "value": "112px",
+      "type": "dimension"
+    },
+    "32": {
+      "value": "128px",
+      "type": "dimension"
+    }
+  },
+  "blur": {
+    "xs": {
+      "Blur": {
+        "value": "4px",
+        "type": "dimension"
+      }
+    },
+    "sm": {
+      "Blur": {
+        "value": "8px",
+        "type": "dimension"
+      }
+    },
+    "md": {
+      "Blur": {
+        "value": "12px",
+        "type": "dimension"
+      }
+    },
+    "lg": {
+      "Blur": {
+        "value": "16px",
+        "type": "dimension"
+      }
+    },
+    "xl": {
+      "Blur": {
+        "value": "32px",
+        "type": "dimension"
+      }
+    },
+    "glass": {
+      "Blur": {
+        "value": "3.75px",
+        "type": "dimension"
+      }
+    }
+  }
+}

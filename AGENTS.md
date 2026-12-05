@@ -103,6 +103,10 @@ SQLite lives in `adapters/sqlite_*.py`; database files are ignored by git. Pages
 follow `web/profiles.py`: a form posts, the handler calls one use case, then
 redirects back to the page.
 
+Before styling a page, load the `design-system` skill
+(`.claude/skills/design-system/SKILL.md`): pages use the Blureffect tokens, and
+`tokens.css` is generated from `design_tokens/tokens/` with `make tokens`.
+
 ## Conventions
 
 - Python 3.13 syntax: `X | None`, built-in generics (`list[int]`),

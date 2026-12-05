@@ -31,7 +31,10 @@ def test_finishing_a_step_moves_it_to_done(client: TestClient) -> None:
     page = client.post(f"{profile_url}/path/2/finish").text
 
     assert "1 done, 1 to go" in page
-    assert "✓ Node.js" in page
+    assert (
+        'Node.js</strong><span class="eyebrow done-label"><span class="dot"></span>Done'
+        in page
+    )
 
 
 def test_changing_goal_says_what_happened_to_the_path(client: TestClient) -> None:
@@ -43,7 +46,7 @@ def test_changing_goal_says_what_happened_to_the_path(client: TestClient) -> Non
 
     assert "Added: TypeScript" in page
     assert "Removed: Docker" in page
-    assert "✓ Node.js" in page
+    assert "Done · Advanced" in page
 
 
 def test_the_coach_shows_both_estimates_and_lets_the_developer_skip(

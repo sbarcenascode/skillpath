@@ -166,6 +166,20 @@ Copy the block below once per decision.
 - **Choice:** week numbers.
 - **Why:** the hours are rough estimates, so exact dates would promise too much. Trade-off: the plan doesn't record when someone started, so it can't say they're behind.
 - **Agent's role:** the extension was in the product plan, which I approved. The agent chose weeks while building it.
+- **Commits:** `e745c2f`
+- **Looking back:**
+
+---
+
+### D10. Reuse the Blureffect design system, with its token build ported to Python
+
+- **When:** day 1
+- **Area:** interface
+- **Context:** I asked for the design system of my Handsdown project to replace the pages' own styles, keeping its principles and organisation. There it is built with Node tools (Style Dictionary and Tailwind).
+- **Options considered:** (a) bring over its Node build; (b) hand-write the values into one CSS file; (c) copy the token files and port the build to a short Python script.
+- **Choice:** (c), with the brand copied in full: palette, fonts, gradient and voice.
+- **Why:** (a) adds a second stack to a Python-only entry; (b) loses the tiers that let a rebrand touch only the tokens. (c) keeps primitives, roles and component tokens, and pytest checks that the CSS is up to date and that every colour pairing used is readable. Trade-off: the dark mode the pages had is gone, because the design system has none.
+- **Agent's role:** the agent pointed out that the source repository is private and that the hackathon rules forbid earlier code, and asked how much to copy; I chose a full copy. It ported the build, wrote the contrast tests, and the tests found one unreadable pairing, which it fixed.
 - **Commits:**
 - **Looking back:**
 

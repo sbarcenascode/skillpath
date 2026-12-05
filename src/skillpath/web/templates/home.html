@@ -1,7 +1,10 @@
 {% extends "base.html" %}
 {% block content %}
-<h1>Learn what your goal needs, and skip what you know</h1>
-<p class="muted">Tell Skillpath your skills and where you want to go. It finds what's missing and puts it in order.</p>
+<div class="hero">
+  <p class="eyebrow quiet">Learning paths · For working developers</p>
+  <h1>Learn what your goal needs. <span class="text-gradient-hero">Skip what you know.</span></h1>
+  <p class="muted">Tell Skillpath your skills and where you want to go. It finds what's missing, puts it in order, and plans it around your week.</p>
+</div>
 
 <section>
   <h2>Create a profile</h2>
@@ -12,7 +15,8 @@
       <label>
         <input type="radio" name="goal_id" value="{{ goal.id }}" required{% if loop.first %} checked{% endif %}>
         <b>{{ goal.title }}</b>
-        <span class="muted">{{ goal.kind | capitalize }}: {% for id in goal.requirements %}{{ graph.get(id).name }}{{ ", " if not loop.last }}{% endfor %}</span>
+        <span class="eyebrow">{{ goal.kind }} · {{ goal.requirements | length }} skills</span>
+        <span class="skills">{% for id in goal.requirements %}{{ graph.get(id).name }}{{ ", " if not loop.last }}{% endfor %}</span>
       </label>
       {% endfor %}
     </fieldset>
@@ -23,7 +27,7 @@
       <label>Years of experience
         <input name="years_experience" type="number" required min="0" max="60">
       </label>
-      <button class="main">Create profile</button>
+      <button class="primary">Create profile</button>
     </div>
   </form>
 </section>
