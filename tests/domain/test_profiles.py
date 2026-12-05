@@ -55,3 +55,9 @@ def test_a_profile_needs_a_nickname_and_sensible_experience(
 ) -> None:
     with pytest.raises(InvalidProfileError):
         Profile(ProfileId("p1"), nickname, years, GoalId("backend"))
+
+
+@pytest.mark.parametrize("minutes", [0, 1441])
+def test_free_minutes_must_fit_in_a_day(profile: Profile, minutes: int) -> None:
+    with pytest.raises(InvalidProfileError):
+        profile.with_daily_minutes(minutes)

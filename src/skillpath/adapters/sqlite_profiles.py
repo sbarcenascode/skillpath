@@ -63,6 +63,12 @@ CREATE TABLE IF NOT EXISTS step_advice (
     reason     TEXT NOT NULL,
     PRIMARY KEY (profile_id, skill_id)
 ) STRICT;
+
+-- A table of its own, so databases created before it existed keep working.
+CREATE TABLE IF NOT EXISTS study_time (
+    profile_id    TEXT PRIMARY KEY REFERENCES profiles (id),
+    daily_minutes INTEGER NOT NULL
+) STRICT;
 """
 
 # Tables holding a profile's details, rewritten each time it is saved.
@@ -72,6 +78,7 @@ _DETAIL_TABLES = (
     "finished_steps",
     "steps_left",
     "step_advice",
+    "study_time",
 )
 
 
@@ -124,6 +131,11 @@ class SqliteProfiles:
                     for item in profile.advice
                 ],
             )
+            if profile.daily_minutes is not None:
+                db.execute(
+                    "INSERT INTO study_time VALUES (?, ?)",
+                    (profile.id, profile.daily_minutes),
+                )
 
     def get(self, profile_id: ProfileId) -> Profile:
         with self._transaction() as db:
@@ -139,12 +151,13 @@ class SqliteProfiles:
     @staticmethod
     def _load(db: sqlite3.Connection, profile_id: ProfileId) -> Profile:
         row = db.execute(
-            "SELECT nickname, years_experience, goal_id FROM profiles WHERE id = ?",
+            """SELECT nickname, years_experience, goal_id, daily_minutes
+            FROM profiles LEFT JOIN study_time ON profile_id = id WHERE id = ?""",
             (profile_id,),
         ).fetchone()
         if row is None:
             raise ProfileNotFoundError(profile_id)
-        nickname, years_experience, goal_id = row
+        nickname, years_experience, goal_id, daily_minutes = row
 
         # `rowid` is the order the rows were saved in.
         skills = db.execute(
@@ -185,6 +198,7 @@ class SqliteProfiles:
             advice=tuple(
                 StepAdvice(SkillId(id_), hours, reason) for id_, hours, reason in advice
             ),
+            daily_minutes=daily_minutes,
         )
 
     @contextmanager

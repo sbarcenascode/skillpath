@@ -1,3 +1,6 @@
+import sqlite3
+from contextlib import closing
+from dataclasses import replace
 from pathlib import Path
 
 import pytest
@@ -30,6 +33,7 @@ def make_profile(id_: str, nickname: str) -> Profile:
         finished={SkillId(1): Level.ADVANCED},
         steps_left=frozenset({SkillId(4), SkillId(5)}),
         advice=(StepAdvice(SkillId(4), 3, "You know JavaScript."),),
+        daily_minutes=45,
     )
 
 
@@ -49,6 +53,15 @@ def test_saving_again_replaces_the_profile(database: Path) -> None:
     profiles.save(changed)
 
     assert profiles.list_all() == (changed,)
+
+
+def test_a_database_from_before_study_time_existed_still_works(database: Path) -> None:
+    profile = replace(make_profile("p1", "Sam"), daily_minutes=None)
+    SqliteProfiles(database).save(profile)
+    with closing(sqlite3.connect(database)) as db:
+        db.execute("DROP TABLE study_time")
+
+    assert SqliteProfiles(database).get(profile.id) == profile
 
 
 def test_profiles_are_listed_by_nickname_ignoring_case(database: Path) -> None:

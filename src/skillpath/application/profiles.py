@@ -96,6 +96,12 @@ def remove_skill(
     profiles.save(profiles.get(profile_id).without_skill(skill_id))
 
 
+def set_daily_minutes(
+    profiles: ProfileRepository, profile_id: ProfileId, minutes: int
+) -> None:
+    profiles.save(profiles.get(profile_id).with_daily_minutes(minutes))
+
+
 def add_requirement(
     profiles: ProfileRepository,
     graph: SkillGraph,

@@ -11,6 +11,8 @@ from skillpath.domain.skills import SkillId
 
 ProfileId = NewType("ProfileId", str)
 
+MINUTES_IN_A_DAY = 24 * 60
+
 
 class ProfileNotFoundError(DomainError):
     """No profile has the requested id."""
@@ -46,6 +48,7 @@ class Profile:
     `finished` holds the level reached by each finished step, and `steps_left`
     what was still on the path at that moment.
     `advice` is dropped when the skills or needs it was based on change.
+    `daily_minutes` is the time free to study each day, once they've said.
     """
 
     id: ProfileId
@@ -57,12 +60,19 @@ class Profile:
     finished: Mapping[SkillId, Level] = field(default_factory=dict)
     steps_left: frozenset[SkillId] = frozenset()
     advice: tuple[StepAdvice, ...] = ()
+    daily_minutes: int | None = None
 
     def __post_init__(self) -> None:
         if not self.nickname.strip():
             raise InvalidProfileError("A profile needs a nickname")
         if self.years_experience < 0:
             raise InvalidProfileError("Years of experience cannot be negative")
+        if self.daily_minutes is not None and not (
+            1 <= self.daily_minutes <= MINUTES_IN_A_DAY
+        ):
+            raise InvalidProfileError(
+                f"Minutes a day must be between 1 and {MINUTES_IN_A_DAY}"
+            )
 
     def with_skill(self, skill_id: SkillId, level: Level) -> Self:
         return replace(self, skills={**self.skills, skill_id: level}, advice=())
@@ -106,6 +116,9 @@ class Profile:
 
     def with_advice(self, advice: tuple[StepAdvice, ...]) -> Self:
         return replace(self, advice=advice)
+
+    def with_daily_minutes(self, minutes: int) -> Self:
+        return replace(self, daily_minutes=minutes)
 
     def _advice_without(self, skill_id: SkillId) -> tuple[StepAdvice, ...]:
         """Leaving one step behind doesn't change the advice for the others."""

@@ -3,6 +3,7 @@
 {% set path = overview.path %}
 {% set progress = overview.progress %}
 {% set adapted = overview.adapted %}
+{% set schedule = overview.schedule %}
 {% set url = "/profiles/" ~ profile.id %}
 {% set coach_is_next = not adapted and not coach_failed %}
 {% block title %}Learning path for {{ profile.nickname }} – Skillpath{% endblock %}
@@ -52,6 +53,18 @@
 </section>
 {% endif %}
 
+{% if (adapted or path).total_hours %}
+<section>
+  <h2>{% if schedule %}About {{ schedule.total_weeks }} {{ "week" if schedule.total_weeks == 1 else "weeks" }} at {{ profile.daily_minutes }} minutes a day{% else %}How long will it take you?{% endif %}</h2>
+  <form class="fields short" method="post" action="{{ url }}/path/minutes">
+    <label>Minutes free each day
+      <input name="minutes" type="number" required min="1" max="1440" value="{{ profile.daily_minutes or "" }}">
+    </label>
+    <button>{{ "Update plan" if schedule else "Plan my weeks" }}</button>
+  </form>
+</section>
+{% endif %}
+
 <ol class="route">
   {% for skill, level in progress.done %}
   <li class="done"><div class="step">✓ {{ skill.name }} <span class="muted">{{ level.label }}, done</span></div></li>
@@ -61,11 +74,13 @@
   {% set skill = step.gap.skill %}
   {% set advised = adapted.steps[loop.index0] if adapted else none %}
   {% set planned = advised.hours if advised else step.hours %}
+  {% set weeks = schedule.steps[loop.index0] if schedule else none %}
   <li{% if loop.first %} class="next"{% endif %}>
     <div class="step">
       <strong>{{ skill.name }}</strong>
       <span class="muted">{% if step.gap.current %}{{ step.gap.current.label }} → {% endif %}{{ step.gap.target.label }}</span>
       {% if loop.first %}<span class="badge">Next</span>{% endif %}
+      {% if weeks %}<span class="weeks">{% if weeks.first == weeks.last %}Week {{ weeks.first }}{% else %}Weeks {{ weeks.first }} to {{ weeks.last }}{% endif %}</span>{% endif %}
       <div class="hours" style="--standard: {{ step.hours }}; --planned: {{ planned }}"><div></div></div>
       <div class="muted">{{ planned }} hours{% if planned < step.hours %} instead of {{ step.hours }}{% endif %}{% if step.after %}. Builds on {{ step.after | map(attribute="name") | join(" and ") }}{% endif %}</div>
       {% if advised %}<p><b>{{ advised.verdict.value }}:</b> {{ advised.reason }}</p>{% endif %}

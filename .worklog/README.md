@@ -39,7 +39,7 @@ The first command should list the commits for that decision. The second should s
 | Interface (API, CLI, UI, other) | Web pages, plus a small JSON API for the skill graph |
 | Coding agent(s) and model(s) | Claude Code: Claude Opus 5.5 in the main session, with a Claude Fable sub-agent |
 | LLM used in the agent feature | Claude Opus 5.5, through the official `anthropic` package |
-| Extensions built, if any | None yet |
+| Extensions built, if any | A study plan based on the minutes free each day |
 
 ## Decisions
 
@@ -153,6 +153,20 @@ Copy the block below once per decision.
 - **Why:** the two paths can be compared step by step, and a bad answer can't invent skills or add hours. Trade-off: the coach can't suggest a skill that isn't already on the path.
 - **Agent's role:** the agent proposed this in the product plan, which I approved, and built it.
 - **Commits:** `ea96c05`
+- **Looking back:**
+
+---
+
+### D9. Plan study time in weeks, not calendar dates
+
+- **When:** day 1
+- **Area:** extension
+- **Context:** developers can say how many minutes they have each day, and the path should show when each step fits.
+- **Options considered:** a date for each step; week numbers counted from now.
+- **Choice:** week numbers.
+- **Why:** the hours are rough estimates, so exact dates would promise too much. Trade-off: the plan doesn't record when someone started, so it can't say they're behind.
+- **Agent's role:** the extension was in the product plan, which I approved. The agent chose weeks while building it.
+- **Commits:**
 - **Looking back:**
 
 ## Anything else

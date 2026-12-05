@@ -10,6 +10,7 @@ from skillpath.domain.paths import LearningPath, StepNotFoundError, build_path
 from skillpath.domain.prerequisites import Prerequisites
 from skillpath.domain.profiles import Profile, ProfileId
 from skillpath.domain.progress import Progress, track_progress
+from skillpath.domain.schedule import Schedule, plan_weeks
 from skillpath.domain.skills import SkillGraph, SkillId
 
 
@@ -22,6 +23,8 @@ class PathOverview:
     path: LearningPath
     adapted: AdaptedPath | None
     """The path with the AI coach's advice, if there is any for it."""
+    schedule: Schedule | None
+    """Follows the adapted hours if there are any. `None` until minutes are set."""
     left_out: tuple[SkillGap, ...]
     progress: Progress
 
@@ -41,11 +44,16 @@ def describe_path(
         adapted = adapt_path(path, profile.advice)
     except InvalidAdviceError:  # none given yet, or the goal's file has changed since
         adapted = None
+    schedule = None
+    if profile.daily_minutes is not None:
+        hours = [step.hours for step in (adapted or path).steps]
+        schedule = plan_weeks(hours, profile.daily_minutes)
     return PathOverview(
         profile=profile,
         goal=goal,
         path=path,
         adapted=adapted,
+        schedule=schedule,
         left_out=gaps.removed,
         progress=track_progress(profile, path, graph),
     )

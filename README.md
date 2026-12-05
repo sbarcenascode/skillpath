@@ -13,7 +13,8 @@ in SQLite. The AI coach uses Claude through the `anthropic` package.
 
 ## Status
 
-Working: skill profiles, gap analysis, learning paths, progress and the AI coach.
+Working: skill profiles, gap analysis, learning paths, progress and the AI coach,
+plus a study plan based on the minutes free each day.
 The full plan is in [docs/PRD.md](docs/PRD.md).
 
 ## Run it locally

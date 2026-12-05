@@ -1,13 +1,13 @@
-"""The learning path page: marking steps done, skipping them, asking the coach."""
+"""The learning path page, and everything the developer can do on it."""
 
-from typing import Literal
+from typing import Annotated, Literal
 
-from fastapi import APIRouter, Request
+from fastapi import APIRouter, Form, Request
 from fastapi.responses import HTMLResponse, RedirectResponse
 
 from skillpath.application import paths as use_cases
 from skillpath.application.coaching import ask_coach
-from skillpath.application.profiles import remove_requirement
+from skillpath.application.profiles import remove_requirement, set_daily_minutes
 from skillpath.domain.profiles import ProfileId
 from skillpath.domain.skills import SkillId
 from skillpath.web.dependencies import (
@@ -55,6 +55,14 @@ def adapt_path(
     # The result is saved, so reloading the page doesn't ask (and pay) again.
     outcome = "" if advised else "?coach=unavailable"
     return RedirectResponse(f"/profiles/{profile_id}/path{outcome}", status_code=303)
+
+
+@router.post("/profiles/{profile_id}/path/minutes")
+def plan_around_free_time(
+    profile_id: str, profiles: ProfilesDep, minutes: Annotated[int, Form()]
+) -> RedirectResponse:
+    set_daily_minutes(profiles, ProfileId(profile_id), minutes)
+    return RedirectResponse(f"/profiles/{profile_id}/path", status_code=303)
 
 
 @router.post("/profiles/{profile_id}/path/{skill_id}/skip")

@@ -77,3 +77,23 @@ def test_without_the_coach_the_standard_path_is_shown_with_a_message(
     assert "The AI coach isn't available right now" in response.text
     assert "About 70 hours" in response.text
     assert "<strong>Docker" in response.text
+
+
+def test_the_plan_follows_the_minutes_free_and_the_coach(
+    client: TestClient, coach: StubCoach
+) -> None:
+    coach.advice = (
+        StepAdvice(SkillId(2), 0, "You already write JavaScript on servers."),
+        StepAdvice(SkillId(5), 12, "Containers are new to you."),
+    )
+    profile_url = client.post("/profiles", data=NEW_PROFILE).url.path
+
+    # 60 minutes a day is 7 hours a week, and the path is 50 hours, then 20.
+    page = client.post(f"{profile_url}/path/minutes", data={"minutes": "60"}).text
+    assert "About 10 weeks at 60 minutes a day" in page
+    assert "Weeks 1 to 8" in page
+    assert "Weeks 8 to 10" in page
+
+    page = client.post(f"{profile_url}/path/coach").text
+    assert "About 2 weeks at 60 minutes a day" in page
+    assert "Weeks 1 to 2" in page
